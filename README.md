@@ -1,23 +1,42 @@
-# CS 1.6 Achievement Tracker
+# CS 1.6 Achievement Tracker: ядро
+Python 3.10+, `pip install -r requirements.txt` (psutil нужен монитору). CS запускать с `-condebug`.
 
-Windows desktop tracker for Counter-Strike 1.6. The tracking core reads the game's `qconsole.log` / `console.log` output and does not inject into the game, read process memory, or install hooks.
+**Имя лога:** `qconsole.log`. Монитор на всякий случай следит и за `console.log`.
 
-## Visual direction — Aqua Dynasty
-Deep teal surfaces, turquoise/aquamarine accents and metallic gold highlights, with restrained Egyptian-inspired motifs.
+    python main.py run --nick ВашНик      # монитор hl.exe + лог
 
-## Current development bundle
-The complete local source bundle currently contains the v6 tracking core and the first PySide6 GUI integration. The repository source sync is still in progress; do not treat this repository revision as a runnable release yet.
+    python main.py diagnose console.log
+    python main.py watch console.log --nick ВашНик
+    python main.py session-start      # и session-end
+    python main.py stats
+    python main.py backup copy.db     # restore copy.db
+    python -m unittest test_core test_extra test_scenarios test_final test_real test_achievements
 
-## Planned GUI pages
-- Overview: kills, headshots, deaths, best streak and achievement progress.
-- Achievements: all 20 core achievements and live progress.
-- Weapon statistics and session history.
-- Player nickname and optional explicit log path.
+Тестовые данные: `--test-profile --db test.db`. API для GUI: [API.md](API.md).
 
-## Requirements
-Python 3.10+, psutil and PySide6. Install from `requirements.txt` once the source bundle has been synced.
+## Кодировки
+UTF-8, CP1251 (запасная), UTF-16 LE/BE с BOM или определяемый по нулевым байтам.
 
-## Known core limitations
-- Standard console logs do not include event timestamps, so time-window achievements cannot be unlocked reliably from ordinary logs.
-- The process monitor identifies CS 1.6 using the `-game cstrike` command-line argument.
-- Some event patterns remain assumptions; see `CHANGES.md` and `API.md`.
+## Форматы событий
+Подтверждены настоящим qconsole.log (локальный сервер с ботами, ReGameDLL):
+`A killed B with W`, `*** A killed B with a headshot from W ***`, `B died`, `Teammate kills: N of M` перед убийством своего.
+Не подтверждены: `killed self`, кириллица в никах, сетевые серверы.
+Времени в строках нет.
+
+## Оставшиеся ограничения
+- Замена лога обрезанным файлом (в том числе пойманным на середине копирования) читается заново: возможен повторный подсчёт.
+- Пересоздание или очистка с тем же текстом между чтениями может быть неотличимо от старого файла: новые одинаковые строки не засчитаются.
+- Строки, стёртые до чтения, потеряны. Строки, накопленные без трекера, не привязываются к сессии.
+- UTF-16 без BOM, начинающийся с кириллицы, не определяется; UTF-32 не поддерживается.
+- В логе нет времени событий: «Двойной удар», «Тройное убийство», «Ультракилл» по нему недоступны.
+- Пропущенная в логе смерть завысит серию. Игрок определяется только по нику.
+- Монитор проверен только на поддельных процессах, не на Windows с настоящим hl.exe.
+- Игра распознаётся по `-game cstrike` в командной строке (предположение). Без прав на неё состояние `unknown`.
+
+## Что доступно по логу 
+- Подтверждённые форматы: см. «Форматы событий».
+- Предполагаемые события: убийство, хедшот, teamkill, смерть, самоубийство.
+- Недоступно: время события, SteamID, границы матчей и раундов.
+- Нельзя получить по такому логу: «Двойной удар», «Тройное убийство», «Ультракилл».
+- Зависят от полноты смертей в логе: «Неудержимый», «Машина».
+- «Постоянный игрок» от формата лога не зависит.
