@@ -1,0 +1,40 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [main, gui-v7]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller
+      - name: Run tests
+        run: python -m unittest discover -v
+      - name: Generate assets
+        run: python make_assets.py
+      - name: Build EXE
+        run: pyinstaller --noconfirm --clean --windowed --name "CS16 Achievement Tracker" --add-data "assets;assets" --collect-all PySide6 app.py
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CS16-Achievement-Tracker-Windows
+          path: dist/CS16 Achievement Tracker/
+          if-no-files-found: error
