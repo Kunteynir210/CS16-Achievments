@@ -1,29 +1,23 @@
 # CS 1.6 Achievement Tracker
 
-Windows desktop tracker for Counter-Strike 1.6. The tracking core reads the game's `qconsole.log` / `console.log` output. It does not inject into the game, read process memory, or install hooks.
+Windows desktop tracker for Counter-Strike 1.6. The tracking core reads the game's `qconsole.log` / `console.log` output and does not inject into the game, read process memory, or install hooks.
 
 ## Visual direction — Aqua Dynasty
 Deep teal surfaces, turquoise/aquamarine accents and metallic gold highlights, with restrained Egyptian-inspired motifs.
 
-## Desktop GUI
-The PySide6 interface is in `app.py` and uses `TrackerService` to keep SQLite and the tracking core off the GUI thread. It provides overview metrics, achievement progress, weapon statistics, session history and player/log settings.
+## Current development bundle
+The complete local source bundle currently contains the v6 tracking core and the first PySide6 GUI integration. The repository source sync is still in progress; do not treat this repository revision as a runnable release yet.
 
-## Install and launch
-```powershell
-py -m pip install -r requirements.txt
-py app.py
-```
+## Planned GUI pages
+- Overview: kills, headshots, deaths, best streak and achievement progress.
+- Achievements: all 20 core achievements and live progress.
+- Weapon statistics and session history.
+- Player nickname and optional explicit log path.
 
-Enter the in-game nickname exactly as it appears in CS 1.6. Leave the log path blank for automatic discovery. Launch CS 1.6 with `-condebug`.
+## Requirements
+Python 3.10+, psutil and PySide6. Install from `requirements.txt` once the source bundle has been synced.
 
-## Core tests
-```powershell
-py -m unittest test_core test_extra test_scenarios test_final test_real
-```
-
-Database: `%APPDATA%\\AquaDynasty\\CS16Tracker\\stats.db`.
-
-## Known limitations
+## Known core limitations
 - Standard console logs do not include event timestamps, so time-window achievements cannot be unlocked reliably from ordinary logs.
 - The process monitor identifies CS 1.6 using the `-game cstrike` command-line argument.
 - Some event patterns remain assumptions; see `CHANGES.md` and `API.md`.
