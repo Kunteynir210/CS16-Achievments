@@ -7,7 +7,7 @@ import argparse, os, sys, time, queue
 from pathlib import Path
 from datetime import datetime
 
-from PySide6.QtCore import Qt, QTimer, QSize, QSettings, QUrl
+from PySide6.QtCore import Qt, QTimer, QSize, QSettings, QUrl, QEasingCurve, QPropertyAnimation
 from PySide6.QtGui import QColor, QFont, QIcon, QPixmap, QPainter, QAction, QKeySequence
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QFrame, QLabel, QPushButton, QVBoxLayout,
@@ -35,6 +35,19 @@ RARITY = {
     'transcendent':('ЗАПРЕДЕЛЬНОЕ','#F05A62'),
 }
 RARITY_ORDER = {'common':0,'uncommon':1,'rare':2,'epic':3,'legendary':4,'mythic':5,'transcendent':6}
+
+def animate_in(widget, duration=230):
+    """Subtle fade-in for newly displayed UI surfaces."""
+    effect=QGraphicsOpacityEffect(widget)
+    widget.setGraphicsEffect(effect)
+    effect.setOpacity(0.0)
+    animation=QPropertyAnimation(effect,b'opacity',widget)
+    animation.setDuration(duration)
+    animation.setStartValue(0.0)
+    animation.setEndValue(1.0)
+    animation.setEasingCurve(QEasingCurve.Type.OutCubic)
+    widget._entrance_animation=animation
+    animation.start()
 
 class SetupDialog(QDialog):
     def __init__(self, settings, parent=None):
@@ -136,6 +149,7 @@ class MainWindow(QMainWindow):
         self.overlay=Overlay(); self.sound=QSoundEffect(self); self.sound.setSource(QUrl.fromLocalFile(str(ROOT/'assets'/'sounds'/'unlock.wav'))); self.sound.setVolume(.48)
         self.toast=QLabel('',self); self.toast.setObjectName('toast'); self.toast.hide()
         self.timer=QTimer(self); self.timer.timeout.connect(self.tick); self.timer.start(900)
+        self._current_page=-1
         self.navigate(0); self.refresh()
         self.register_hotkey()
         full=QAction(self); full.setShortcut(QKeySequence('F11')); full.triggered.connect(self.toggle_fullscreen); self.addAction(full)
@@ -191,7 +205,11 @@ class MainWindow(QMainWindow):
         save=QPushButton('Сохранить настройки'); save.setObjectName('primary'); save.clicked.connect(self.save_settings); l.addWidget(card); l.addWidget(save,0,Qt.AlignmentFlag.AlignLeft)
         note=QLabel('Статистика хранится локально в SQLite. Приложение не отправляет игровые данные в интернет.'); note.setObjectName('muted'); note.setWordWrap(True); l.addWidget(note); l.addStretch(); return page
     def navigate(self,n):
-        self.stack.setCurrentIndex(n); self.pageTitle.setText(['Обзор','Достижения','Статистика','Сессии','Настройки'][n])
+        if n==self._current_page:return
+        self._current_page=n
+        self.stack.setCurrentIndex(n)
+        animate_in(self.pages[n],230)
+        self.pageTitle.setText(['Обзор','Достижения','Статистика','Сессии','Настройки'][n])
         for i,b in enumerate(self.nav):b.setChecked(i==n)
     def choose_log(self):
         p,_=QFileDialog.getOpenFileName(self,'Выбрать лог CS 1.6','','Log files (*.log);;All files (*)')
@@ -271,11 +289,14 @@ class MainWindow(QMainWindow):
     def on_unlocked(self,items):
         if self.settings.value('sound_enabled','true') in ('true', True, 1):self.sound.play()
         names=', '.join(x['name'] for x in items); self.toast.setText('✦  ДОСТИЖЕНИЕ ОТКРЫТО  ·  '+names); self.toast.adjustSize(); self.toast.show(); self.toast.raise_(); self.toast.move(self.width()-self.toast.width()-28,72)
+        animate_in(self.toast,260)
         QTimer.singleShot(5000,self.toast.hide); self.refresh()
     def toggle_overlay(self):
         if self.settings.value('overlay_enabled','true') not in ('true', True, 1):return
         if self.overlay.isVisible():self.overlay.hide()
-        else:self.overlay.update_data(self.stats,self.achievements,self.service.game_state); self.overlay.show(); self.overlay.raise_()
+        else:
+            self.overlay.update_data(self.stats,self.achievements,self.service.game_state)
+            self.overlay.show(); self.overlay.raise_(); animate_in(self.overlay,240)
     def register_hotkey(self):
         self._hotkey=False
         if sys.platform=='win32':
