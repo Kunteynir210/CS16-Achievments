@@ -24,12 +24,12 @@ ROOT = Path(__file__).resolve().parent
 DB_DEFAULT = ROOT / 'stats.db'
 C = {
     # Saturated lapis, deep Nile teal, turquoise and sun-gold — no washed-out pastels.
-    'bg':'#071C2B', 'panel':'#102D40', 'panel2':'#123B4B', 'panel3':'#174C59',
-    'teal':'#087F83', 'aqua':'#26D6C1', 'gold':'#E9A72B', 'gold2':'#FFD166',
-    'text':'#F4F0DF', 'muted':'#A6BAC0', 'line':'#315466', 'red':'#F0785D',
+    'bg':'#061A2B', 'panel':'#0B2B40', 'panel2':'#0D3B53', 'panel3':'#10566A',
+    'teal':'#009FB2', 'aqua':'#20D9E8', 'gold':'#C99A32', 'gold2':'#F5C85B',
+    'text':'#F3FAF8', 'muted':'#8EBCC7', 'line':'#26718A', 'red':'#F0785D',
 }
-RARITY = {'common':('ОБЫЧНОЕ','#9FB6C2'), 'rare':('РЕДКОЕ','#42DCC8'),
-          'epic':('ЭПИЧЕСКОЕ','#FFC857'), 'legendary':('ЛЕГЕНДАРНОЕ','#FF8F5C')}
+RARITY = {'common':('ОБЫЧНОЕ','#91C7D0'), 'rare':('РЕДКОЕ','#39E3E5'),
+          'epic':('ЭПИЧЕСКОЕ','#F5C85B'), 'legendary':('ЛЕГЕНДАРНОЕ','#E7A64B')}
 
 class SetupDialog(QDialog):
     def __init__(self, settings, parent=None):
@@ -61,7 +61,7 @@ class AchievementCard(QFrame):
         col=QVBoxLayout(); col.setSpacing(5)
         top=QHBoxLayout(); name=QLabel(data['name']); name.setObjectName('cardTitle'); top.addWidget(name); top.addStretch()
         rarity, color=RARITY.get(data.get('rarity','common'),RARITY['common'])
-        tag=QLabel(rarity); tag.setStyleSheet(f'color:{color};background:#0A2435;border:1px solid {color};border-radius:7px;padding:4px 7px;font-size:8px;font-weight:950;letter-spacing:1px;'); top.addWidget(tag); col.addLayout(top)
+        tag=QLabel(rarity); tag.setStyleSheet(f'color:{color};background:#082C43;border:1px solid {color};border-radius:7px;padding:4px 7px;font-size:8px;font-weight:950;letter-spacing:1px;'); top.addWidget(tag); col.addLayout(top)
         desc=QLabel(data.get('description','')); desc.setObjectName('muted'); desc.setWordWrap(True); col.addWidget(desc)
         bottom=QHBoxLayout(); self.progress=QLabel(); self.progress.setObjectName('progressText'); bottom.addWidget(self.progress); bottom.addStretch()
         self.status=QLabel(); self.status.setObjectName('statusTag'); bottom.addWidget(self.status); col.addLayout(bottom)
@@ -77,7 +77,7 @@ class Overlay(QWidget):
         self.setObjectName('overlay'); self.setFixedWidth(360); self.data={}
         self.setStyleSheet(STYLE)
         self.root=QVBoxLayout(self); self.root.setContentsMargins(18,16,18,16); self.root.setSpacing(10)
-        head=QHBoxLayout(); logo=QLabel('✦'); logo.setStyleSheet('color:#E5C978;font-size:20px;'); head.addWidget(logo)
+        head=QHBoxLayout(); logo=QLabel('✦'); logo.setStyleSheet('color:#F5C85B;font-size:20px;'); head.addWidget(logo)
         title=QLabel('AQUA DYNASTY'); title.setObjectName('overlayTitle'); head.addWidget(title); head.addStretch()
         self.live=QLabel('ОЖИДАНИЕ'); self.live.setObjectName('overlayLive'); head.addWidget(self.live); self.root.addLayout(head)
         self.kills=QLabel('0'); self.kills.setObjectName('overlayNumber'); self.root.addWidget(self.kills)
@@ -299,63 +299,63 @@ def svg_pixmap(path,size):
 STYLE=f"""
 QMainWindow,QWidget{{background:{C['bg']};color:{C['text']};font-family:'Segoe UI';font-size:13px;}}
 QDialog{{background:#0A2233;}}
-#sidebar{{background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #14546A,stop:.48 #0C344A,stop:1 #071E30);border:1px solid #D99B2B;border-radius:26px;}}
-#brandMark{{font-size:38px;color:#FFD166;min-width:48px;}}
-#brand{{font-size:15px;font-weight:950;letter-spacing:1.6px;color:#FFF0C2;}}
-#brandSub{{font-size:8px;letter-spacing:1px;color:#65DCCB;}}
-#eyebrow{{font-size:9px;font-weight:950;letter-spacing:1.7px;color:#53D8C6;}}
+#sidebar{{background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #087B9C,stop:.48 #0A3B55,stop:1 #061A2B);border:1px solid #C99A32;border-radius:26px;}}
+#brandMark{{font-size:38px;color:#F5C85B;min-width:48px;}}
+#brand{{font-size:15px;font-weight:950;letter-spacing:1.6px;color:#FFE2A0;}}
+#brandSub{{font-size:8px;letter-spacing:1px;color:#48E6E0;}}
+#eyebrow{{font-size:9px;font-weight:950;letter-spacing:1.7px;color:#42E8E8;}}
 #muted{{color:#9BB3BD;font-size:11px;}}
-#navButton{{text-align:left;padding:15px 16px;min-height:56px;border:1px solid #28586A;border-radius:15px;background:#0B2A3D;color:#D2E5DF;font-size:13px;font-weight:800;}}
-#navButton:hover{{background:#176071;border-color:#39D8C2;color:#FFF0C2;}}
-#navButton:checked{{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #FFD166,stop:1 #E9A72B);border:2px solid #FFF0A8;color:#102B3C;font-weight:950;}}
-#profileBox{{background:#123F50;border:1px solid #D99B2B;border-radius:15px;}}
-#profileNick{{font-size:16px;font-weight:900;color:#FFF0C2;}}
-#pageTitle{{font-size:28px;font-weight:950;color:#F8F0D8;letter-spacing:-.5px;}}
-#statePill{{padding:9px 15px;border-radius:12px;background:#123D45;border:1px solid #238E82;color:#66E6D0;font-size:10px;font-weight:950;}}
-#hero{{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #0D5265,stop:0.52 #087F83,stop:1 #153C55);border:1px solid #D99B2B;border-radius:23px;}}
-#heroTitle{{font-size:31px;font-weight:950;color:#FFF2CE;letter-spacing:-.5px;}}
-#hero #muted{{color:#C5E7DF;font-size:12px;font-weight:600;}}
-#heroStatus{{font-size:10px;font-weight:950;letter-spacing:1.2px;color:#FFD166;}}
-#metricCard{{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #15394C,stop:1 #102A3B);border:1px solid #31586A;border-radius:17px;}}
-#metricCard:hover{{background:#17465A;border-color:#27CDBB;}}
-#metricNumber{{font-size:34px;font-weight:950;color:#FFD166;}}
-#sectionTitle{{font-size:18px;font-weight:900;color:#F8F0D8;}}
+#navButton{{text-align:left;padding:15px 16px;min-height:56px;border:1px solid #26718A;border-radius:15px;background:#0B2A3D;color:#D7F6F5;font-size:13px;font-weight:800;}}
+#navButton:hover{{background:#087D91;border-color:#39E5E3;color:#FFE2A0;}}
+#navButton:checked{{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #F5C85B,stop:1 #C99A32);border:2px solid #FFF0B8;color:#102B3C;font-weight:950;}}
+#profileBox{{background:#0D435B;border:1px solid #C99A32;border-radius:15px;}}
+#profileNick{{font-size:16px;font-weight:900;color:#FFE2A0;}}
+#pageTitle{{font-size:28px;font-weight:950;color:#F3FAF8;letter-spacing:-.5px;}}
+#statePill{{padding:9px 15px;border-radius:12px;background:#07546A;border:1px solid #10B8C2;color:#5AF2E6;font-size:10px;font-weight:950;}}
+#hero{{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #087FA0,stop:0.52 #009FB2,stop:1 #07506B);border:1px solid #C99A32;border-radius:23px;}}
+#heroTitle{{font-size:31px;font-weight:950;color:#FFE4AA;letter-spacing:-.5px;}}
+#hero #muted{{color:#C8F6F4;font-size:12px;font-weight:600;}}
+#heroStatus{{font-size:10px;font-weight:950;letter-spacing:1.2px;color:#F5C85B;}}
+#metricCard{{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #0D3A54,stop:1 #0A2B41);border:1px solid #31586A;border-radius:17px;}}
+#metricCard:hover{{background:#105B75;border-color:#25DCE2;}}
+#metricNumber{{font-size:34px;font-weight:950;color:#F5C85B;}}
+#sectionTitle{{font-size:18px;font-weight:900;color:#F3FAF8;}}
 #textButton{{border:0;background:transparent;color:#55DCC8;font-weight:850;}}
-#achievementCard,#settingsCard{{background:#102D40;border:1px solid #31586A;border-radius:17px;}}
-#achievementCard:hover{{background:#153B4F;border-color:#29CBB9;}}
-#achievementCard[unlocked="true"]{{background:#123E42;border:1px solid #D99B2B;}}
+#achievementCard,#settingsCard{{background:#0B2B40;border:1px solid #31586A;border-radius:17px;}}
+#achievementCard:hover{{background:#153B4F;border-color:#27DCE0;}}
+#achievementCard[unlocked="true"]{{background:#075365;border:1px solid #C99A32;}}
 #cardTitle{{font-size:14px;font-weight:900;color:#FFF1D0;}}
-#progressText{{font-size:10px;color:#FFD166;font-weight:900;}}
+#progressText{{font-size:10px;color:#F5C85B;font-weight:900;}}
 #statusTag{{font-size:8px;font-weight:950;letter-spacing:1px;color:#62DCC8;}}
-QProgressBar{{background:#254D5D;border:1px solid #3B6C75;border-radius:7px;min-height:13px;}}
-QProgressBar::chunk{{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #14BFAE,stop:.55 #32DCC0,stop:1 #FFD166);border:1px solid #FFD166;border-radius:6px;}}
-#collectionProgress{{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #103C50,stop:1 #14535A);border:1px solid #D99B2B;border-radius:17px;}}
-#collectionProgressText{{font-size:11px;font-weight:950;color:#FFD166;letter-spacing:.5px;}}
-#collectionProgressBar{{min-height:15px;border-radius:7px;background:#09283B;border:1px solid #39717A;}}
-#collectionProgressBar::chunk{{border-radius:6px;background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #13BFAE,stop:.55 #4AE0BD,stop:1 #FFD166);}}
-QComboBox,QLineEdit,QSpinBox{{background:#0B2537;border:1px solid #365C6D;border-radius:11px;padding:11px 13px;color:#F4F0DF;selection-background-color:#087F83;}}
-QComboBox:focus,QLineEdit:focus,QSpinBox:focus{{border:1px solid #35D5C1;}}
+QProgressBar{{background:#164F68;border:1px solid #267D91;border-radius:7px;min-height:13px;}}
+QProgressBar::chunk{{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #00B9D2,stop:.55 #32E5E2,stop:1 #F5C85B);border:1px solid #F5C85B;border-radius:6px;}}
+#collectionProgress{{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #0A3F5C,stop:1 #075B70);border:1px solid #C99A32;border-radius:17px;}}
+#collectionProgressText{{font-size:11px;font-weight:950;color:#F5C85B;letter-spacing:.5px;}}
+#collectionProgressBar{{min-height:15px;border-radius:7px;background:#06263D;border:1px solid #39717A;}}
+#collectionProgressBar::chunk{{border-radius:6px;background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #00B9D2,stop:.55 #39E4E4,stop:1 #F5C85B);}}
+QComboBox,QLineEdit,QSpinBox{{background:#082B42;border:1px solid #26718A;border-radius:11px;padding:11px 13px;color:#F3FAF8;selection-background-color:#009FB2;}}
+QComboBox:focus,QLineEdit:focus,QSpinBox:focus{{border:1px solid #35E3E5;}}
 QComboBox::drop-down{{border:0;width:28px;}}
-QPushButton{{background:#16485A;border:1px solid #2B7880;border-radius:11px;padding:10px 15px;color:#E7F5E9;font-weight:850;}}
-QPushButton:hover{{background:#1B6370;border-color:#36D5C0;color:#FFFFFF;}}
-QPushButton#primary{{background:#087F83;border:1px solid #FFD166;color:#FFF4D8;}}
-QPushButton#primary:hover{{background:#0B9A96;}}
-QPushButton#secondary{{background:#15384A;border:1px solid #D99B2B;color:#FFD166;}}
-QTableWidget{{background:#0D293B;alternate-background-color:#123448;border:1px solid #31586A;border-radius:15px;gridline-color:#24495B;}}
-QHeaderView::section{{background:#16495A;color:#FFE7A8;padding:12px;border:0;border-bottom:1px solid #D99B2B;font-size:9px;font-weight:950;}}
-QTableWidget::item{{padding:9px;border-bottom:1px solid #24495B;color:#E6ECE4;}}
-QTableWidget::item:selected{{background:#176C70;color:#FFFFFF;}}
+QPushButton{{background:#10536D;border:1px solid #1695A8;border-radius:11px;padding:10px 15px;color:#E5FFFF;font-weight:850;}}
+QPushButton:hover{{background:#087C98;border-color:#36D5C0;color:#FFFFFF;}}
+QPushButton#primary{{background:#009FB2;border:1px solid #F5C85B;color:#FFF4D8;}}
+QPushButton#primary:hover{{background:#00AFC0;}}
+QPushButton#secondary{{background:#0B3A55;border:1px solid #C99A32;color:#F5C85B;}}
+QTableWidget{{background:#082C43;alternate-background-color:#0D3D58;border:1px solid #31586A;border-radius:15px;gridline-color:#1B5A70;}}
+QHeaderView::section{{background:#075D78;color:#FFE0A0;padding:12px;border:0;border-bottom:1px solid #C99A32;font-size:9px;font-weight:950;}}
+QTableWidget::item{{padding:9px;border-bottom:1px solid #1B5A70;color:#E5F8F7;}}
+QTableWidget::item:selected{{background:#087E98;color:#FFFFFF;}}
 QScrollArea{{border:0;background:transparent;}}
-QCheckBox{{spacing:9px;color:#E8E8D9;font-weight:650;}}
-QCheckBox::indicator{{width:19px;height:19px;border:1px solid #D99B2B;border-radius:5px;background:#0B2537;}}
-QCheckBox::indicator:checked{{background:#26D6C1;border:1px solid #26D6C1;}}
-#overlay{{background:#0D3447;border:2px solid #E9A72B;border-radius:19px;}}
-#overlayTitle{{font-size:13px;font-weight:950;letter-spacing:1px;color:#FFF0C2;}}
+QCheckBox{{spacing:9px;color:#E5F8F7;font-weight:650;}}
+QCheckBox::indicator{{width:19px;height:19px;border:1px solid #C99A32;border-radius:5px;background:#082B42;}}
+QCheckBox::indicator:checked{{background:#20D9E8;border:1px solid #20D9E8;}}
+#overlay{{background:#083B56;border:2px solid #C99A32;border-radius:19px;}}
+#overlayTitle{{font-size:13px;font-weight:950;letter-spacing:1px;color:#FFE2A0;}}
 #overlayLive{{font-size:9px;font-weight:950;color:#65E7D1;}}
-#overlayNumber{{font-size:38px;font-weight:950;color:#FFD166;}}
+#overlayNumber{{font-size:38px;font-weight:950;color:#F5C85B;}}
 #overlayItem{{font-size:12px;font-weight:800;color:#FFF8E6;}}
-#toast{{background:#123D4B;border:2px solid #FFD166;border-radius:15px;padding:15px 20px;color:#FFF0C2;font-weight:950;}}
-QToolTip{{background:#12384A;color:#FFF0C2;border:1px solid #FFD166;border-radius:8px;padding:6px;}}
+#toast{{background:#123D4B;border:2px solid #F5C85B;border-radius:15px;padding:15px 20px;color:#FFE2A0;font-weight:950;}}
+QToolTip{{background:#083B56;color:#FFE2A0;border:1px solid #F5C85B;border-radius:8px;padding:6px;}}
 """
 def main():
     parser=argparse.ArgumentParser(); parser.add_argument('--db',default=str(DB_DEFAULT)); parser.add_argument('--nick'); args=parser.parse_args()
