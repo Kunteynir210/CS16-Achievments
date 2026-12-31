@@ -53,8 +53,12 @@ class GameMonitor:
         else:
             current = self.tracker.session_info()
             if current and current["source"] == "game":
-                # если закрытие не наблюдали, время окончания неизвестно
+                # Сначала дочитываем лог и закрываем сессию, затем чистим только qconsole.log.
                 self.tracker.game_stopped(self.logs, interrupted=self.game is None)
+                if self.game is not None:
+                    for path in self.logs:
+                        if Path(path).name.casefold() == "qconsole.log":
+                            self.tracker.clear_log(path)
             self.game, self.state = None, "waiting"
         for path in self.logs:
             self.tracker.poll(path)
