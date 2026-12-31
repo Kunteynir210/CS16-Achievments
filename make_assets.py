@@ -41,15 +41,24 @@ S={
 for code,body in S.items():
     svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E5C978"/><stop offset="1" stop-color="#8D682B"/></linearGradient><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#42C6B3"/><stop offset="1" stop-color="#126B68"/></linearGradient></defs>
-<circle cx="48" cy="48" r="44" fill="#FFF0C2" stroke="#E69B18" stroke-width="3"/>
-<circle cx="48" cy="48" r="37" fill="url(#t)" stroke="#087F83" stroke-width="2"/>
-<circle cx="48" cy="48" r="31" fill="none" stroke="#FFE28A" stroke-width="2" stroke-dasharray="3 4"/>
+<circle cx="48" cy="48" r="44" fill="#071A43" stroke="#E7B64A" stroke-width="4"/>
+<circle cx="48" cy="48" r="38" fill="#0B3670" stroke="#F8D77C" stroke-width="1.5"/>
+<circle cx="48" cy="48" r="32" fill="url(#t)" stroke="#E7B64A" stroke-width="2"/>
+<circle cx="48" cy="48" r="27" fill="none" stroke="#F8D77C" stroke-width="1.5" stroke-dasharray="2 5"/>
+<path d="M48 5l4 7-4 7-4-7zM48 77l4 7-4 7-4-7zM5 48l7-4 7 4-7 4zM77 48l7-4 7 4-7 4z" fill="#F5D477"/>
 <g fill="none" stroke="#FFF4D1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">{body}</g>
 <circle cx="48" cy="48" r="3" fill="#FFC83D"/>
 </svg>'''
     (A/f'{code}.svg').write_text(svg,encoding='utf-8')
 # Main product mark
-Path('assets/app.svg').write_text('''<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect x="5" y="5" width="118" height="118" rx="25" fill="#092F32" stroke="#C5A04B" stroke-width="3"/><path d="M64 19L91 30 101 58 91 89 64 109 37 89 27 58 37 30Z" fill="#126B68" stroke="#E5C978" stroke-width="3"/><path d="M43 43l42 42M85 43L43 85" stroke="#E5C978" stroke-width="9" stroke-linecap="round"/><circle cx="64" cy="64" r="13" fill="#42C6B3" stroke="#E5C978" stroke-width="3"/></svg>''',encoding='utf-8')
+Path('assets/app.svg').write_text('''<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs><linearGradient id="lapis" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#174E91"/><stop offset=".52" stop-color="#092B62"/><stop offset="1" stop-color="#06183E"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF0A6"/><stop offset=".48" stop-color="#E6AD3E"/><stop offset="1" stop-color="#98601E"/></linearGradient></defs>
+<rect x="4" y="4" width="120" height="120" rx="18" fill="url(#lapis)" stroke="url(#gold)" stroke-width="4"/>
+<path d="M16 40L38 30 64 37 90 30 112 40 96 53 64 48 32 53Z" fill="#13A99A" stroke="#F0C45B" stroke-width="2"/>
+<path d="M23 77L42 61 64 68 86 61 105 77 87 91 64 84 41 91Z" fill="#0B6D78" stroke="#E7B84A" stroke-width="2"/>
+<path d="M64 34C48 43 43 61 48 83L64 101 80 83C85 61 80 43 64 34Z" fill="url(#gold)" stroke="#FFF0A6" stroke-width="3"/>
+<path d="M64 43V91M51 58L64 65 77 58M51 77L64 84 77 77" fill="none" stroke="#0A3760" stroke-width="3"/>
+<circle cx="64" cy="64" r="5" fill="#FFF1B0"/></svg>''',encoding='utf-8')
 # Decorative winged-scarab centerpiece for the dashboard hero.
 Path('assets/hero.svg').write_text('''<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
 <defs>
