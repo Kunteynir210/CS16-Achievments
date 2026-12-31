@@ -23,10 +23,10 @@ from service import TrackerService
 ROOT = Path(__file__).resolve().parent
 DB_DEFAULT = ROOT / 'stats.db'
 C = {
-    # Bright Egyptian palette: turquoise, lapis, sun-gold and warm papyrus.
-    'bg':'#F5E7C5', 'panel':'#FFF5DC', 'panel2':'#D8F4EB', 'panel3':'#BDE9DE',
-    'teal':'#087F83', 'aqua':'#13B8B0', 'gold':'#E69B18', 'gold2':'#FFC83D',
-    'text':'#173B50', 'muted':'#547487', 'line':'#E6C36D', 'red':'#D85D45',
+    # Saturated lapis, deep Nile teal, turquoise and sun-gold — no washed-out pastels.
+    'bg':'#071C2B', 'panel':'#102D40', 'panel2':'#123B4B', 'panel3':'#174C59',
+    'teal':'#087F83', 'aqua':'#26D6C1', 'gold':'#E9A72B', 'gold2':'#FFD166',
+    'text':'#F4F0DF', 'muted':'#A6BAC0', 'line':'#315466', 'red':'#F0785D',
 }
 RARITY = {'common':('ОБЫЧНОЕ','#7D9B91'), 'rare':('РЕДКОЕ','#42C6B3'),
           'epic':('ЭПИЧЕСКОЕ','#C5A04B'), 'legendary':('ЛЕГЕНДАРНОЕ','#E5C978')}
@@ -290,58 +290,60 @@ def svg_pixmap(path,size):
 
 STYLE=f"""
 QMainWindow,QWidget{{background:{C['bg']};color:{C['text']};font-family:'Segoe UI';font-size:13px;}}
-QDialog{{background:{C['bg']};}}
-#sidebar{{background:#0D5265;border-right:3px solid {C['gold2']};}}
-#brandMark{{font-size:36px;color:{C['gold2']};min-width:44px;}}
-#brand{{font-size:15px;font-weight:950;letter-spacing:1.2px;color:#FFF0B7;}}
-#brandSub{{font-size:8px;letter-spacing:1px;color:#BCEFE4;}}
-#eyebrow{{font-size:9px;font-weight:900;letter-spacing:1.5px;color:#087F83;}}
-#muted{{color:{C['muted']};font-size:11px;}}
-#navButton{{text-align:left;padding:13px 15px;border:2px solid transparent;border-radius:16px;background:transparent;color:#E4F8EF;font-weight:750;}}
-#navButton:hover{{background:#14758A;border-color:#42D5C2;color:#FFF4C7;}}
-#navButton:checked{{background:#FFC83D;border:2px solid #FFE28A;color:#17445A;}}
-#profileBox{{background:#0B7180;border:2px solid #F5C34D;border-radius:20px;}}
-#profileNick{{font-size:16px;font-weight:900;color:#FFF0B7;}}
-#pageTitle{{font-size:27px;font-weight:950;color:#123F55;}}
-#statePill{{padding:9px 15px;border-radius:18px;background:#D5F5E9;border:1px solid #70D3BC;color:#087F83;font-size:10px;font-weight:900;}}
-#hero{{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #0E8C91,stop:0.48 #13B8B0,stop:1 #F4B832);border:3px solid #E5A526;border-radius:28px;}}
-#heroTitle{{font-size:30px;font-weight:950;color:#FFF4D1;}}
-#hero #muted{{color:#E8FFF5;font-size:12px;font-weight:600;}}
-#heroStatus{{font-size:10px;font-weight:950;letter-spacing:1px;color:#FFF0A8;}}
-#metricCard,#achievementCard,#settingsCard{{background:{C['panel']};border:2px solid #E7C66F;border-radius:22px;}}
-#metricCard:hover,#achievementCard:hover{{background:#FFF9E9;border-color:#12AFA9;}}
-#metricNumber{{font-size:32px;font-weight:950;color:#D98A08;}}
-#sectionTitle{{font-size:18px;font-weight:900;color:#17445A;}}
-#textButton{{border:0;background:transparent;color:#078B8A;font-weight:850;}}
-#achievementCard[unlocked="true"]{{background:#D9F5D9;border:2px solid #E9A927;}}
-#cardTitle{{font-size:14px;font-weight:900;color:#173B50;}}
-#progressText{{font-size:10px;color:#B87508;font-weight:900;}}
-#statusTag{{font-size:8px;font-weight:950;letter-spacing:1px;color:#087F83;}}
-QProgressBar{{background:#CDE8D9;border:1px solid #A8D8C3;border-radius:8px;}}
-QProgressBar::chunk{{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #12B8B0,stop:1 #FFC83D);border-radius:8px;}}
-QComboBox,QLineEdit,QSpinBox{{background:#FFFBEE;border:2px solid #E7C66F;border-radius:15px;padding:10px 13px;color:#173B50;selection-background-color:#13B8B0;}}
-QComboBox:focus,QLineEdit:focus,QSpinBox:focus{{border:2px solid #0AA9A5;}}
-QComboBox::drop-down{{border:0;width:28px;border-top-right-radius:13px;border-bottom-right-radius:13px;}}
-QPushButton{{background:#D8F4EB;border:2px solid #A5DCCB;border-radius:16px;padding:10px 16px;color:#17445A;font-weight:850;}}
-QPushButton:hover{{background:#B8EEE0;border-color:#0CAAA5;color:#075F6A;}}
-QPushButton#primary{{background:#0B9290;border:2px solid #FFC83D;color:#FFF9E8;}}
-QPushButton#primary:hover{{background:#0BAEAA;}}
-QPushButton#secondary{{background:#FFF0C5;border:2px solid #E8B83D;color:#81510B;}}
-QTableWidget{{background:#FFF8E6;alternate-background-color:#E6F6E9;border:2px solid #E7C66F;border-radius:18px;gridline-color:#EBD9A9;}}
-QHeaderView::section{{background:#0D7180;color:#FFF0B7;padding:12px;border:0;border-bottom:2px solid #E8B83D;font-size:9px;font-weight:950;}}
-QTableWidget::item{{padding:9px;border-bottom:1px solid #EBD9A9;}}
-QTableWidget::item:selected{{background:#B8EEE0;color:#123F55;}}
+QDialog{{background:#0A2233;}}
+#sidebar{{background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #103D52,stop:1 #071C2B);border-right:1px solid #285064;}}
+#brandMark{{font-size:38px;color:#FFD166;min-width:48px;}}
+#brand{{font-size:15px;font-weight:950;letter-spacing:1.6px;color:#FFF0C2;}}
+#brandSub{{font-size:8px;letter-spacing:1px;color:#65DCCB;}}
+#eyebrow{{font-size:9px;font-weight:950;letter-spacing:1.7px;color:#53D8C6;}}
+#muted{{color:#9BB3BD;font-size:11px;}}
+#navButton{{text-align:left;padding:14px 15px;border:1px solid transparent;border-radius:13px;background:transparent;color:#BFD0D2;font-weight:750;}}
+#navButton:hover{{background:#17495A;border-color:#287D80;color:#FFF0C2;}}
+#navButton:checked{{background:#E9A72B;border:1px solid #FFD166;color:#102B3C;}}
+#profileBox{{background:#123F50;border:1px solid #D99B2B;border-radius:15px;}}
+#profileNick{{font-size:16px;font-weight:900;color:#FFF0C2;}}
+#pageTitle{{font-size:28px;font-weight:950;color:#F8F0D8;letter-spacing:-.5px;}}
+#statePill{{padding:9px 15px;border-radius:12px;background:#123D45;border:1px solid #238E82;color:#66E6D0;font-size:10px;font-weight:950;}}
+#hero{{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #0D5265,stop:0.52 #087F83,stop:1 #153C55);border:1px solid #D99B2B;border-radius:23px;}}
+#heroTitle{{font-size:31px;font-weight:950;color:#FFF2CE;letter-spacing:-.5px;}}
+#hero #muted{{color:#C5E7DF;font-size:12px;font-weight:600;}}
+#heroStatus{{font-size:10px;font-weight:950;letter-spacing:1.2px;color:#FFD166;}}
+#metricCard{{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #15394C,stop:1 #102A3B);border:1px solid #31586A;border-radius:17px;}}
+#metricCard:hover{{background:#17465A;border-color:#27CDBB;}}
+#metricNumber{{font-size:34px;font-weight:950;color:#FFD166;}}
+#sectionTitle{{font-size:18px;font-weight:900;color:#F8F0D8;}}
+#textButton{{border:0;background:transparent;color:#55DCC8;font-weight:850;}}
+#achievementCard,#settingsCard{{background:#102D40;border:1px solid #31586A;border-radius:17px;}}
+#achievementCard:hover{{background:#153B4F;border-color:#29CBB9;}}
+#achievementCard[unlocked="true"]{{background:#123E42;border:1px solid #D99B2B;}}
+#cardTitle{{font-size:14px;font-weight:900;color:#FFF1D0;}}
+#progressText{{font-size:10px;color:#FFD166;font-weight:900;}}
+#statusTag{{font-size:8px;font-weight:950;letter-spacing:1px;color:#62DCC8;}}
+QProgressBar{{background:#244858;border:0;border-radius:5px;}}
+QProgressBar::chunk{{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #1BC7B4,stop:1 #FFD166);border-radius:5px;}}
+QComboBox,QLineEdit,QSpinBox{{background:#0B2537;border:1px solid #365C6D;border-radius:11px;padding:11px 13px;color:#F4F0DF;selection-background-color:#087F83;}}
+QComboBox:focus,QLineEdit:focus,QSpinBox:focus{{border:1px solid #35D5C1;}}
+QComboBox::drop-down{{border:0;width:28px;}}
+QPushButton{{background:#16485A;border:1px solid #2B7880;border-radius:11px;padding:10px 15px;color:#E7F5E9;font-weight:850;}}
+QPushButton:hover{{background:#1B6370;border-color:#36D5C0;color:#FFFFFF;}}
+QPushButton#primary{{background:#087F83;border:1px solid #FFD166;color:#FFF4D8;}}
+QPushButton#primary:hover{{background:#0B9A96;}}
+QPushButton#secondary{{background:#15384A;border:1px solid #D99B2B;color:#FFD166;}}
+QTableWidget{{background:#0D293B;alternate-background-color:#123448;border:1px solid #31586A;border-radius:15px;gridline-color:#24495B;}}
+QHeaderView::section{{background:#16495A;color:#FFE7A8;padding:12px;border:0;border-bottom:1px solid #D99B2B;font-size:9px;font-weight:950;}}
+QTableWidget::item{{padding:9px;border-bottom:1px solid #24495B;color:#E6ECE4;}}
+QTableWidget::item:selected{{background:#176C70;color:#FFFFFF;}}
 QScrollArea{{border:0;background:transparent;}}
-QCheckBox{{spacing:9px;color:{C['text']};font-weight:650;}}
-QCheckBox::indicator{{width:19px;height:19px;border:2px solid #D6A52C;border-radius:6px;background:#FFFBEE;}}
-QCheckBox::indicator:checked{{background:#13B8B0;border:2px solid #087F83;}}
-#overlay{{background:#0D7180;border:3px solid #FFC83D;border-radius:24px;}}
-#overlayTitle{{font-size:13px;font-weight:950;letter-spacing:1px;color:#FFF0B7;}}
-#overlayLive{{font-size:9px;font-weight:950;color:#7DFFE5;}}
-#overlayNumber{{font-size:36px;font-weight:950;color:#FFC83D;}}
+QCheckBox{{spacing:9px;color:#E8E8D9;font-weight:650;}}
+QCheckBox::indicator{{width:19px;height:19px;border:1px solid #D99B2B;border-radius:5px;background:#0B2537;}}
+QCheckBox::indicator:checked{{background:#26D6C1;border:1px solid #26D6C1;}}
+#overlay{{background:#0D3447;border:2px solid #E9A72B;border-radius:19px;}}
+#overlayTitle{{font-size:13px;font-weight:950;letter-spacing:1px;color:#FFF0C2;}}
+#overlayLive{{font-size:9px;font-weight:950;color:#65E7D1;}}
+#overlayNumber{{font-size:38px;font-weight:950;color:#FFD166;}}
 #overlayItem{{font-size:12px;font-weight:800;color:#FFF8E6;}}
-#toast{{background:#FFF0C5;border:3px solid #E6A51C;border-radius:20px;padding:15px 20px;color:#17445A;font-weight:950;}}
-QToolTip{{background:#FFF4D6;color:#173B50;border:2px solid #E6A51C;border-radius:10px;padding:6px;}}
+#toast{{background:#123D4B;border:2px solid #FFD166;border-radius:15px;padding:15px 20px;color:#FFF0C2;font-weight:950;}}
+QToolTip{{background:#12384A;color:#FFF0C2;border:1px solid #FFD166;border-radius:8px;padding:6px;}}
 """
 def main():
     parser=argparse.ArgumentParser(); parser.add_argument('--db',default=str(DB_DEFAULT)); parser.add_argument('--nick'); args=parser.parse_args()
