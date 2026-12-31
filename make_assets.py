@@ -41,11 +41,11 @@ S={
 for code,body in S.items():
     svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E5C978"/><stop offset="1" stop-color="#8D682B"/></linearGradient><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#42C6B3"/><stop offset="1" stop-color="#126B68"/></linearGradient></defs>
-<path d="M48 4L82 17 92 48 82 79 48 92 14 79 4 48 14 17Z" fill="#0A292B" stroke="url(#g)" stroke-width="2.5"/>
-<path d="M48 11L76 22 85 48 76 74 48 85 20 74 11 48 20 22Z" fill="#103C3D" stroke="#2B8177" stroke-width="1.5"/>
-<path d="M48 17L70 26 78 48 70 70 48 79 26 70 18 48 26 26Z" fill="none" stroke="#C5A04B" stroke-opacity=".55" stroke-width="1"/>
-<g fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">{body}</g>
-<circle cx="48" cy="8" r="2" fill="#E5C978"/><circle cx="48" cy="88" r="2" fill="#E5C978"/>
+<circle cx="48" cy="48" r="44" fill="#FFF0C2" stroke="#E69B18" stroke-width="3"/>
+<circle cx="48" cy="48" r="37" fill="url(#t)" stroke="#087F83" stroke-width="2"/>
+<circle cx="48" cy="48" r="31" fill="none" stroke="#FFE28A" stroke-width="2" stroke-dasharray="3 4"/>
+<g fill="none" stroke="#FFF4D1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">{body}</g>
+<circle cx="48" cy="48" r="3" fill="#FFC83D"/>
 </svg>'''
     (A/f'{code}.svg').write_text(svg,encoding='utf-8')
 # Main product mark
