@@ -28,8 +28,13 @@ C = {
     'teal':'#009FB2', 'aqua':'#20D9E8', 'gold':'#C99A32', 'gold2':'#F5C85B',
     'text':'#F3FAF8', 'muted':'#8EBCC7', 'line':'#26718A', 'red':'#F0785D',
 }
-RARITY = {'common':('ОБЫЧНОЕ','#91C7D0'), 'rare':('РЕДКОЕ','#39E3E5'),
-          'epic':('ЭПИЧЕСКОЕ','#F5C85B'), 'legendary':('ЛЕГЕНДАРНОЕ','#E7A64B')}
+RARITY = {
+    'common':('ОБЫЧНОЕ','#B9C9D0'), 'uncommon':('НЕОБЫЧНОЕ','#38BFA8'),
+    'rare':('РЕДКОЕ','#28C7E8'), 'epic':('ЭПИЧЕСКОЕ','#A875F5'),
+    'legendary':('ЛЕГЕНДАРНОЕ','#F5C85B'), 'mythic':('МИФИЧЕСКОЕ','#F08A38'),
+    'transcendent':('ЗАПРЕДЕЛЬНОЕ','#F05A62'),
+}
+RARITY_ORDER = {'common':0,'uncommon':1,'rare':2,'epic':3,'legendary':4,'mythic':5,'transcendent':6}
 
 class SetupDialog(QDialog):
     def __init__(self, settings, parent=None):
@@ -55,7 +60,7 @@ class SetupDialog(QDialog):
 
 class AchievementCard(QFrame):
     def __init__(self, data):
-        super().__init__(); self.setObjectName('achievementCard'); self.setProperty('unlocked',data.get('unlocked',False)); self.setMinimumHeight(132)
+        super().__init__(); self.setObjectName('achievementCard'); self.setProperty('unlocked',data.get('unlocked',False)); self.setProperty('rarity',data.get('rarity','common')); self.setMinimumHeight(132)
         lay=QHBoxLayout(self); lay.setContentsMargins(16,15,16,15); lay.setSpacing(15)
         icon=QLabel(); icon.setFixedSize(82,82); icon.setPixmap(svg_pixmap(ROOT/'assets'/'achievements'/f"{data['code']}.svg",82)); lay.addWidget(icon)
         col=QVBoxLayout(); col.setSpacing(5)
@@ -109,9 +114,9 @@ class MainWindow(QMainWindow):
         self.setWindowTitle('CS 1.6 Achievement Tracker — Aqua Dynasty'); self.setMinimumSize(1080,700); self.resize(1440,900)
         self.setStyleSheet(STYLE); self.setWindowIcon(QIcon(str(ROOT/'assets'/'app.svg')))
         base=QWidget(); base.setObjectName('appRoot'); self.setCentralWidget(base); root=QHBoxLayout(base); root.setContentsMargins(12,12,12,12); root.setSpacing(14)
-        side=QFrame(); side.setObjectName('sidebar'); side.setFixedWidth(214); sl=QVBoxLayout(side); sl.setContentsMargins(14,22,14,18); sl.setSpacing(10)
+        side=QFrame(); side.setObjectName('sidebar'); side.setFixedWidth(230); sl=QVBoxLayout(side); sl.setContentsMargins(14,22,14,18); sl.setSpacing(10)
         brand=QHBoxLayout(); mark=QLabel(); mark.setObjectName('brandMark'); mark.setFixedSize(48,48); mark.setPixmap(svg_pixmap(ROOT/'assets'/'app.svg',46)); brand.addWidget(mark)
-        names=QVBoxLayout(); nm=QLabel('AQUA DYNASTY'); nm.setObjectName('brand'); sub=QLabel('CS 1.6 ACHIEVEMENT TRACKER'); sub.setObjectName('brandSub'); names.addWidget(nm); names.addWidget(sub); brand.addLayout(names); sl.addLayout(brand)
+        names=QVBoxLayout(); nm=QLabel('AQUA DYNASTY'); nm.setObjectName('brand'); nm.setMinimumWidth(0); nm.setSizePolicy(QSizePolicy.Policy.Ignored,QSizePolicy.Policy.Preferred); sub=QLabel('CS 1.6 ACHIEVEMENT TRACKER'); sub.setObjectName('brandSub'); names.addWidget(nm); names.addWidget(sub); brand.addLayout(names); sl.addLayout(brand)
         sl.addSpacing(28); cap=QLabel('МЕНЮ'); cap.setObjectName('eyebrow'); sl.addWidget(cap)
         self.nav=[]; self.stack=QStackedWidget()
         for i,(label,ico) in enumerate([('Обзор','◈'),('Достижения','✥'),('Статистика','⌁'),('Сессии','◷'),('Настройки','⚙')]):
@@ -227,7 +232,8 @@ class MainWindow(QMainWindow):
             it=self.recentWrap.takeAt(0); w=it.widget(); w and w.deleteLater()
         unlocked=[a for a in self.achievements if a.get('unlocked')]
         if not unlocked:unlocked=[a for a in self.achievements if a.get('available') and a.get('progress',0)>0]
-        for i,a in enumerate(unlocked[-4:]):
+        unlocked.sort(key=lambda a: a.get('unlocked_at') or 0, reverse=True)
+        for i,a in enumerate(unlocked[:4]):
             card=AchievementCard(a); self.recentWrap.addWidget(card,i//2,i%2)
     def render_achievements(self):
         if not hasattr(self,'achGrid'):return
@@ -241,6 +247,7 @@ class MainWindow(QMainWindow):
             if f==3 and a.get('available'):continue
             if query and query not in (a['name']+' '+a.get('description','')).casefold():continue
             items.append(a)
+        items.sort(key=lambda a: RARITY_ORDER.get(a.get('rarity','common'),0))
         for i,a in enumerate(items):self.achGrid.addWidget(AchievementCard(a),i//2,i%2)
         got=sum(bool(a.get('unlocked')) for a in self.achievements); total=len(self.achievements); pct=int(got/total*100) if total else 0
         self.achSummary.setText(f'ОТКРЫТО {got} ИЗ {total} · {total-got} В КОЛЛЕКЦИИ')
@@ -297,12 +304,13 @@ def svg_pixmap(path,size):
     return pix
 
 STYLE=f"""
-QMainWindow{{background:{C['bg']};color:{C['text']};font-family:'Segoe UI';font-size:13px;}}\nQWidget{{background:transparent;color:{C['text']};font-family:'Segoe UI';font-size:13px;}}\n#appRoot{{background:{C['bg']};}}\nQLabel{{background:transparent;border:0;}}
+QMainWindow{{background:{C['bg']};color:{C['text']};font-family:'Segoe UI';font-size:13px;}}\nQWidget{{background:transparent;color:{C['text']};font-family:'Segoe UI';font-size:13px;}}
+QFrame{{background:transparent;}}\n#appRoot{{background:{C['bg']};}}\nQLabel{{background:transparent;border:0;}}
 QDialog{{background:#0A2233;}}
 #sidebar{{background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #087B9C,stop:.48 #0A3B55,stop:1 #061A2B);border:1px solid #C99A32;border-radius:26px;}}
 #brandMark{{font-size:38px;color:#F5C85B;min-width:48px;}}
-#brand{{font-size:15px;font-weight:950;letter-spacing:1.6px;color:#FFE2A0;}}
-#brandSub{{font-size:8px;letter-spacing:1px;color:#48E6E0;}}
+#brand{{font-size:13px;font-weight:950;letter-spacing:1px;color:#FFE2A0;}}
+#brandSub{{font-size:7px;letter-spacing:.7px;color:#48E6E0;}}
 #eyebrow{{font-size:9px;font-weight:950;letter-spacing:1.7px;color:#42E8E8;}}
 #muted{{color:#9BB3BD;font-size:11px;}}
 #navButton{{text-align:left;padding:15px 16px;min-height:56px;border:1px solid #26718A;border-radius:15px;background:#0B2A3D;color:#D7F6F5;font-size:13px;font-weight:800;}}
@@ -323,6 +331,13 @@ QDialog{{background:#0A2233;}}
 #textButton{{border:0;background:transparent;color:#55DCC8;font-weight:850;}}
 #achievementCard,#settingsCard{{background:#0B2B40;border:1px solid #31586A;border-radius:17px;}}
 #achievementCard:hover{{background:#153B4F;border-color:#27DCE0;}}
+#achievementCard[rarity="common"]{{border-left:3px solid #B9C9D0;}}
+#achievementCard[rarity="uncommon"]{{border-left:3px solid #38BFA8;}}
+#achievementCard[rarity="rare"]{{border-left:3px solid #28C7E8;}}
+#achievementCard[rarity="epic"]{{border-left:3px solid #A875F5;}}
+#achievementCard[rarity="legendary"]{{border-left:3px solid #F5C85B;}}
+#achievementCard[rarity="mythic"]{{border-left:3px solid #F08A38;}}
+#achievementCard[rarity="transcendent"]{{border-left:3px solid #F05A62;}}
 #achievementCard[unlocked="true"]{{background:#075365;border:1px solid #C99A32;}}
 #cardTitle{{font-size:14px;font-weight:900;color:#FFF1D0;}}
 #progressText{{font-size:10px;color:#F5C85B;font-weight:900;}}
@@ -350,6 +365,7 @@ QCheckBox{{spacing:9px;color:#E5F8F7;font-weight:650;}}
 QCheckBox::indicator{{width:19px;height:19px;border:1px solid #C99A32;border-radius:5px;background:#082B42;}}
 QCheckBox::indicator:checked{{background:#20D9E8;border:1px solid #20D9E8;}}
 #overlay{{background:#083B56;border:2px solid #C99A32;border-radius:19px;}}
+#overlay QLabel{{background:transparent;}}
 #overlayTitle{{font-size:13px;font-weight:950;letter-spacing:1px;color:#FFE2A0;}}
 #overlayLive{{font-size:9px;font-weight:950;color:#65E7D1;}}
 #overlayNumber{{font-size:38px;font-weight:950;color:#F5C85B;}}
