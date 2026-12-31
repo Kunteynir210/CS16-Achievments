@@ -110,7 +110,7 @@ class MainWindow(QMainWindow):
         self.setStyleSheet(STYLE); self.setWindowIcon(QIcon(str(ROOT/'assets'/'app.svg')))
         base=QWidget(); self.setCentralWidget(base); root=QHBoxLayout(base); root.setContentsMargins(0,0,0,0); root.setSpacing(0)
         side=QFrame(); side.setObjectName('sidebar'); side.setFixedWidth(226); sl=QVBoxLayout(side); sl.setContentsMargins(18,24,18,18); sl.setSpacing(8)
-        brand=QHBoxLayout(); mark=QLabel('𓆣'); mark.setObjectName('brandMark'); brand.addWidget(mark)
+        brand=QHBoxLayout(); mark=QLabel(); mark.setObjectName('brandMark'); mark.setFixedSize(48,48); mark.setPixmap(svg_pixmap(ROOT/'assets'/'app.svg',46)); brand.addWidget(mark)
         names=QVBoxLayout(); nm=QLabel('AQUA DYNASTY'); nm.setObjectName('brand'); sub=QLabel('CS 1.6 ACHIEVEMENT TRACKER'); sub.setObjectName('brandSub'); names.addWidget(nm); names.addWidget(sub); brand.addLayout(names); sl.addLayout(brand)
         sl.addSpacing(28); cap=QLabel('МЕНЮ'); cap.setObjectName('eyebrow'); sl.addWidget(cap)
         self.nav=[]; self.stack=QStackedWidget()
@@ -143,7 +143,7 @@ class MainWindow(QMainWindow):
         h=QLabel('Твоя история.\nТвои достижения.'); h.setObjectName('heroTitle'); left.addWidget(h)
         text=QLabel('Собирай трофеи, отслеживай статистику и открывай новые эмблемы.'); text.setObjectName('muted'); text.setWordWrap(True); left.addWidget(text)
         self.heroStatus=QLabel('ОЖИДАНИЕ ПОДКЛЮЧЕНИЯ К ИГРЕ'); self.heroStatus.setObjectName('heroStatus'); left.addSpacing(8); left.addWidget(self.heroStatus); hl.addLayout(left,1)
-        scarab=QLabel('𓆣'); scarab.setStyleSheet('font-size:108px;color:#C5A04B;padding:8px 26px;'); hl.addWidget(scarab); l.addWidget(hero)
+        scarab=QLabel(); scarab.setFixedSize(190,190); scarab.setPixmap(svg_pixmap(ROOT/'assets'/'hero.svg',190)); hl.addWidget(scarab); l.addWidget(hero)
         grid=QGridLayout(); grid.setSpacing(12); self.metricLabels={}
         for idx,(key,title,unit) in enumerate([('kills','Убийства','ВСЕГО'),('hs','Хедшоты','ТОЧНЫХ ПОПАДАНИЙ'),('deaths','Смерти','ЗА ВСЁ ВРЕМЯ'),('streak','Лучшая серия','БЕЗ СМЕРТИ')]):
             card=QFrame(); card.setObjectName('metricCard'); v=QVBoxLayout(card); v.setContentsMargins(17,15,17,15)
