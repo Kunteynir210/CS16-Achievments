@@ -40,7 +40,7 @@ S={
 # Icon file names match the immutable achievement codes in v7.
 for code,body in S.items():
     svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E5C978"/><stop offset="1" stop-color="#8D682B"/></linearGradient><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#42C6B3"/><stop offset="1" stop-color="#126B68"/></linearGradient></defs>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF0A6"/><stop offset=".48" stop-color="#E6AD3E"/><stop offset="1" stop-color="#8F571B"/></linearGradient><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#69F0D5"/><stop offset=".5" stop-color="#16B8AA"/><stop offset="1" stop-color="#08718B"/></linearGradient></defs>
 <circle cx="48" cy="48" r="44" fill="#071A43" stroke="#E7B64A" stroke-width="4"/>
 <circle cx="48" cy="48" r="38" fill="#0B3670" stroke="#F8D77C" stroke-width="1.5"/>
 <circle cx="48" cy="48" r="32" fill="url(#t)" stroke="#E7B64A" stroke-width="2"/>
