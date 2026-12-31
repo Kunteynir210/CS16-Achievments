@@ -50,6 +50,24 @@ for code,body in S.items():
     (A/f'{code}.svg').write_text(svg,encoding='utf-8')
 # Main product mark
 Path('assets/app.svg').write_text('''<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect x="5" y="5" width="118" height="118" rx="25" fill="#092F32" stroke="#C5A04B" stroke-width="3"/><path d="M64 19L91 30 101 58 91 89 64 109 37 89 27 58 37 30Z" fill="#126B68" stroke="#E5C978" stroke-width="3"/><path d="M43 43l42 42M85 43L43 85" stroke="#E5C978" stroke-width="9" stroke-linecap="round"/><circle cx="64" cy="64" r="13" fill="#42C6B3" stroke="#E5C978" stroke-width="3"/></svg>''',encoding='utf-8')
+# Decorative winged-scarab centerpiece for the dashboard hero.
+Path('assets/hero.svg').write_text('''<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF0A8"/><stop offset=".48" stop-color="#E9A72B"/><stop offset="1" stop-color="#A85B19"/></linearGradient>
+ <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#42E0C8"/><stop offset="1" stop-color="#087F83"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#FFE7A0"/><stop offset="1" stop-color="#E9A72B"/></radialGradient>
+</defs>
+<circle cx="110" cy="104" r="77" fill="none" stroke="#E9A72B" stroke-width="1.5" opacity=".55"/>
+<circle cx="110" cy="104" r="66" fill="none" stroke="#42DCC8" stroke-width="1.2" stroke-dasharray="3 7" opacity=".7"/>
+<circle cx="110" cy="62" r="27" fill="url(#sun)" stroke="#FFF0A8" stroke-width="2"/>
+<path d="M110 13v13M110 98v13M61 62h13M146 62h13M76 28l9 9M135 87l9 9M144 28l-9 9M85 87l-9 9" stroke="#FFD166" stroke-width="3" stroke-linecap="round"/>
+<path d="M100 104C72 73 42 78 19 108c20 2 30 12 35 25-16-2-26 5-35 17 35 12 66 3 91-25z" fill="url(#wing)" stroke="#FFD166" stroke-width="3" stroke-linejoin="round"/>
+<path d="M120 104c28-31 58-26 81 4-20 2-30 12-35 25 16-2 26 5 35 17-35 12-66 3-91-25z" fill="url(#wing)" stroke="#FFD166" stroke-width="3" stroke-linejoin="round"/>
+<path d="M110 91c-18 10-25 30-22 52l22 28 22-28c3-22-4-42-22-52z" fill="url(#gold)" stroke="#FFF0A8" stroke-width="3"/>
+<path d="M110 100v60M94 118l16 8 16-8M92 139l18 9 18-9" fill="none" stroke="#0B5260" stroke-width="3" stroke-linecap="round"/>
+<path d="M82 173l28 19 28-19M66 183l44 25 44-25" fill="none" stroke="#E9A72B" stroke-width="2" opacity=".85"/>
+<circle cx="110" cy="104" r="5" fill="#FFF0A8"/>
+</svg>''',encoding='utf-8')
 # Original achievement-unlock cue: deep ceremonial hit, bright bronze-like chime,
 # and a short airy tail. Generated locally; no external or copyrighted audio.
 rate=44100
