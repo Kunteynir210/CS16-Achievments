@@ -50,13 +50,37 @@ for code,body in S.items():
     (A/f'{code}.svg').write_text(svg,encoding='utf-8')
 # Main product mark
 Path('assets/app.svg').write_text('''<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect x="5" y="5" width="118" height="118" rx="25" fill="#092F32" stroke="#C5A04B" stroke-width="3"/><path d="M64 19L91 30 101 58 91 89 64 109 37 89 27 58 37 30Z" fill="#126B68" stroke="#E5C978" stroke-width="3"/><path d="M43 43l42 42M85 43L43 85" stroke="#E5C978" stroke-width="9" stroke-linecap="round"/><circle cx="64" cy="64" r="13" fill="#42C6B3" stroke="#E5C978" stroke-width="3"/></svg>''',encoding='utf-8')
-# Short original three-tone unlock chime (no copyrighted material)
-rate=44100; duration=0.82; freqs=[659.25, 830.61, 987.77]
+# Original achievement-unlock cue: deep ceremonial hit, bright bronze-like chime,
+# and a short airy tail. Generated locally; no external or copyrighted audio.
+rate=44100
+duration=1.18
 frames=[]
+def env(t, attack, decay):
+    if t < 0: return 0.0
+    if t < attack: return t / max(attack, 1e-6)
+    return math.exp(-(t-attack)/max(decay, 1e-6))
 for i in range(int(rate*duration)):
-    t=i/rate; amp=max(0,1-t/duration)*0.20
-    s=sum(math.sin(2*math.pi*f*t)*amp for f in freqs)/3
-    frames.append(struct.pack('<h',int(max(-1,min(1,s))*32767)))
+    t=i/rate
+    # Soft low drum body with a quick transient and a rounded low resonance.
+    kick_env=math.exp(-t*8.0)
+    kick=(math.sin(2*math.pi*(92-26*min(t/.22,1))*t)*0.27
+          + math.sin(2*math.pi*47*t)*0.10)*kick_env
+    transient=math.sin(2*math.pi*145*t)*0.12*math.exp(-t*34)
+    # Three inharmonic metallic partials create a bronze/temple-bell character.
+    chime=0.0
+    for freq,amp,decay,delay in ((784.0,.17,.72,.045),(1174.7,.105,.48,.055),
+                                  (1568.0,.055,.34,.065),(2349.3,.025,.22,.07)):
+        if t>=delay:
+            x=t-delay
+            chime += amp*math.sin(2*math.pi*freq*x)*math.exp(-x/decay)
+    # Gentle airy shimmer, kept quiet so it never sounds like a harsh notification.
+    shimmer=(math.sin(2*math.pi*3120*t)+.45*math.sin(2*math.pi*4180*t))
+    shimmer*=.012*math.exp(-max(0,t-.08)*5.5) if t>=.08 else 0
+    sample=(kick+transient+chime+shimmer)*0.78
+    # Smooth final fade avoids an abrupt cutoff.
+    fade=min(1.0,max(0.0,(duration-t)/.16))
+    sample*=fade
+    frames.append(struct.pack('<h',int(max(-1,min(1,sample))*32767)))
 with wave.open('assets/sounds/unlock.wav','wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(b''.join(frames))
-print('icons',len(S))
+print('icons',len(S),'sound',duration,'s')
