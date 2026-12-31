@@ -65,9 +65,9 @@ class AchievementCard(QFrame):
         desc=QLabel(data.get('description','')); desc.setObjectName('muted'); desc.setWordWrap(True); col.addWidget(desc)
         bottom=QHBoxLayout(); self.progress=QLabel(); self.progress.setObjectName('progressText'); bottom.addWidget(self.progress); bottom.addStretch()
         self.status=QLabel(); self.status.setObjectName('statusTag'); bottom.addWidget(self.status); col.addLayout(bottom)
-        bar=QProgressBar(); bar.setTextVisible(False); bar.setFixedHeight(5); bar.setRange(0,100); bar.setObjectName('achievementProgress'); col.addWidget(bar)
+        bar=QProgressBar(); bar.setTextVisible(False); bar.setFixedHeight(13); bar.setRange(0,100); bar.setObjectName('achievementProgress'); col.addWidget(bar)
         progress=int(data.get('progress') or 0); target=max(1,int(data.get('target') or 1)); pct=min(100,int(progress/target*100))
-        bar.setValue(100 if data.get('unlocked') else pct); self.progress.setText(f"{min(progress,target):,} / {target:,}")
+        bar.setValue(100 if data.get('unlocked') else pct); self.progress.setText(f"{min(progress,target):,} / {target:,}  ·  {100 if data.get('unlocked') else pct}%")
         self.status.setText('ПОЛУЧЕНО' if data.get('unlocked') else ('НЕДОСТУПНО' if not data.get('available',True) else 'В ПРОЦЕССЕ'))
         lay.addLayout(col,1)
 
@@ -108,14 +108,14 @@ class MainWindow(QMainWindow):
         self.stats={}; self.achievements=[]; self.weapons={}; self.sessions=[]; self.pending={}; self.last_unlocked=set()
         self.setWindowTitle('CS 1.6 Achievement Tracker — Aqua Dynasty'); self.setMinimumSize(1080,700); self.resize(1440,900)
         self.setStyleSheet(STYLE); self.setWindowIcon(QIcon(str(ROOT/'assets'/'app.svg')))
-        base=QWidget(); self.setCentralWidget(base); root=QHBoxLayout(base); root.setContentsMargins(0,0,0,0); root.setSpacing(0)
-        side=QFrame(); side.setObjectName('sidebar'); side.setFixedWidth(226); sl=QVBoxLayout(side); sl.setContentsMargins(18,24,18,18); sl.setSpacing(8)
+        base=QWidget(); self.setCentralWidget(base); root=QHBoxLayout(base); root.setContentsMargins(12,12,12,12); root.setSpacing(14)
+        side=QFrame(); side.setObjectName('sidebar'); side.setFixedWidth(214); sl=QVBoxLayout(side); sl.setContentsMargins(14,22,14,18); sl.setSpacing(10)
         brand=QHBoxLayout(); mark=QLabel(); mark.setObjectName('brandMark'); mark.setFixedSize(48,48); mark.setPixmap(svg_pixmap(ROOT/'assets'/'app.svg',46)); brand.addWidget(mark)
         names=QVBoxLayout(); nm=QLabel('AQUA DYNASTY'); nm.setObjectName('brand'); sub=QLabel('CS 1.6 ACHIEVEMENT TRACKER'); sub.setObjectName('brandSub'); names.addWidget(nm); names.addWidget(sub); brand.addLayout(names); sl.addLayout(brand)
         sl.addSpacing(28); cap=QLabel('МЕНЮ'); cap.setObjectName('eyebrow'); sl.addWidget(cap)
         self.nav=[]; self.stack=QStackedWidget()
         for i,(label,ico) in enumerate([('Обзор','◈'),('Достижения','✥'),('Статистика','⌁'),('Сессии','◷'),('Настройки','⚙')]):
-            b=QPushButton(f'{ico}   {label}'); b.setObjectName('navButton'); b.setCheckable(True); b.clicked.connect(lambda checked=False,n=i:self.navigate(n)); sl.addWidget(b); self.nav.append(b)
+            b=QPushButton(f'{ico}   {label}'); b.setObjectName('navButton'); b.setMinimumHeight(56); b.setCheckable(True); b.clicked.connect(lambda checked=False,n=i:self.navigate(n)); sl.addWidget(b); self.nav.append(b)
         sl.addStretch(); profile=QFrame(); profile.setObjectName('profileBox'); pl=QVBoxLayout(profile); pl.setContentsMargins(12,12,12,12)
         p1=QLabel('ТЕКУЩИЙ ПРОФИЛЬ'); p1.setObjectName('eyebrow'); pl.addWidget(p1); p2=QLabel(nick); p2.setObjectName('profileNick'); pl.addWidget(p2)
         p3=QLabel('ЛОКАЛЬНОЕ СОХРАНЕНИЕ'); p3.setObjectName('muted'); pl.addWidget(p3); sl.addWidget(profile); root.addWidget(side)
@@ -149,6 +149,11 @@ class MainWindow(QMainWindow):
             card=QFrame(); card.setObjectName('metricCard'); v=QVBoxLayout(card); v.setContentsMargins(17,15,17,15)
             t=QLabel(title.upper()); t.setObjectName('eyebrow'); v.addWidget(t); num=QLabel('—'); num.setObjectName('metricNumber'); v.addWidget(num); u=QLabel(unit); u.setObjectName('muted'); v.addWidget(u); self.metricLabels[key]=num; grid.addWidget(card,0,idx)
         l.addLayout(grid)
+        progressCard=QFrame(); progressCard.setObjectName('collectionProgress'); pv=QVBoxLayout(progressCard); pv.setContentsMargins(18,13,18,14); pv.setSpacing(8)
+        phead=QHBoxLayout(); ptitle=QLabel('ПУТЬ К МАСТЕРСТВУ'); ptitle.setObjectName('eyebrow'); phead.addWidget(ptitle); phead.addStretch()
+        self.collectionProgressText=QLabel('0% · 0 ИЗ 0'); self.collectionProgressText.setObjectName('collectionProgressText'); phead.addWidget(self.collectionProgressText); pv.addLayout(phead)
+        self.collectionProgress=QProgressBar(); self.collectionProgress.setObjectName('collectionProgressBar'); self.collectionProgress.setTextVisible(False); self.collectionProgress.setFixedHeight(15); self.collectionProgress.setRange(0,100); pv.addWidget(self.collectionProgress)
+        l.addWidget(progressCard)
         row=QHBoxLayout(); title=QLabel('Последние достижения'); title.setObjectName('sectionTitle'); row.addWidget(title); row.addStretch(); go=QPushButton('Вся коллекция  →'); go.setObjectName('textButton'); go.clicked.connect(lambda:self.navigate(1)); row.addWidget(go); l.addLayout(row)
         self.recentWrap=QGridLayout(); self.recentWrap.setSpacing(10); l.addLayout(self.recentWrap); l.addStretch(); return page
     def build_achievements(self):
@@ -237,7 +242,10 @@ class MainWindow(QMainWindow):
             if query and query not in (a['name']+' '+a.get('description','')).casefold():continue
             items.append(a)
         for i,a in enumerate(items):self.achGrid.addWidget(AchievementCard(a),i//2,i%2)
-        got=sum(bool(a.get('unlocked')) for a in self.achievements); self.achSummary.setText(f'ОТКРЫТО {got} ИЗ {len(self.achievements)} · {len(self.achievements)-got} В КОЛЛЕКЦИИ')
+        got=sum(bool(a.get('unlocked')) for a in self.achievements); total=len(self.achievements); pct=int(got/total*100) if total else 0
+        self.achSummary.setText(f'ОТКРЫТО {got} ИЗ {total} · {total-got} В КОЛЛЕКЦИИ')
+        if hasattr(self,'collectionProgress'):
+            self.collectionProgress.setValue(pct); self.collectionProgressText.setText(f'{pct}%  ·  {got} ИЗ {total}')
     def render_weapons(self):
         rows=sorted(self.weapons.items(),key=lambda x:x[1].get('kills',0),reverse=True); self.weaponTable.setRowCount(len(rows))
         for r,(name,d) in enumerate(rows):
@@ -291,15 +299,15 @@ def svg_pixmap(path,size):
 STYLE=f"""
 QMainWindow,QWidget{{background:{C['bg']};color:{C['text']};font-family:'Segoe UI';font-size:13px;}}
 QDialog{{background:#0A2233;}}
-#sidebar{{background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #103D52,stop:1 #071C2B);border-right:1px solid #285064;}}
+#sidebar{{background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #14546A,stop:.48 #0C344A,stop:1 #071E30);border:1px solid #D99B2B;border-radius:26px;}}
 #brandMark{{font-size:38px;color:#FFD166;min-width:48px;}}
 #brand{{font-size:15px;font-weight:950;letter-spacing:1.6px;color:#FFF0C2;}}
 #brandSub{{font-size:8px;letter-spacing:1px;color:#65DCCB;}}
 #eyebrow{{font-size:9px;font-weight:950;letter-spacing:1.7px;color:#53D8C6;}}
 #muted{{color:#9BB3BD;font-size:11px;}}
-#navButton{{text-align:left;padding:14px 15px;border:1px solid transparent;border-radius:13px;background:transparent;color:#BFD0D2;font-weight:750;}}
-#navButton:hover{{background:#17495A;border-color:#287D80;color:#FFF0C2;}}
-#navButton:checked{{background:#E9A72B;border:1px solid #FFD166;color:#102B3C;}}
+#navButton{{text-align:left;padding:15px 16px;min-height:56px;border:1px solid #28586A;border-radius:15px;background:#0B2A3D;color:#D2E5DF;font-size:13px;font-weight:800;}}
+#navButton:hover{{background:#176071;border-color:#39D8C2;color:#FFF0C2;}}
+#navButton:checked{{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #FFD166,stop:1 #E9A72B);border:2px solid #FFF0A8;color:#102B3C;font-weight:950;}}
 #profileBox{{background:#123F50;border:1px solid #D99B2B;border-radius:15px;}}
 #profileNick{{font-size:16px;font-weight:900;color:#FFF0C2;}}
 #pageTitle{{font-size:28px;font-weight:950;color:#F8F0D8;letter-spacing:-.5px;}}
@@ -319,8 +327,12 @@ QDialog{{background:#0A2233;}}
 #cardTitle{{font-size:14px;font-weight:900;color:#FFF1D0;}}
 #progressText{{font-size:10px;color:#FFD166;font-weight:900;}}
 #statusTag{{font-size:8px;font-weight:950;letter-spacing:1px;color:#62DCC8;}}
-QProgressBar{{background:#244858;border:0;border-radius:5px;}}
-QProgressBar::chunk{{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #1BC7B4,stop:1 #FFD166);border-radius:5px;}}
+QProgressBar{{background:#254D5D;border:1px solid #3B6C75;border-radius:7px;min-height:13px;}}
+QProgressBar::chunk{{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #14BFAE,stop:.55 #32DCC0,stop:1 #FFD166);border:1px solid #FFD166;border-radius:6px;}}
+#collectionProgress{{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #103C50,stop:1 #14535A);border:1px solid #D99B2B;border-radius:17px;}}
+#collectionProgressText{{font-size:11px;font-weight:950;color:#FFD166;letter-spacing:.5px;}}
+#collectionProgressBar{{min-height:15px;border-radius:7px;background:#09283B;border:1px solid #39717A;}}
+#collectionProgressBar::chunk{{border-radius:6px;background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #13BFAE,stop:.55 #4AE0BD,stop:1 #FFD166);}}
 QComboBox,QLineEdit,QSpinBox{{background:#0B2537;border:1px solid #365C6D;border-radius:11px;padding:11px 13px;color:#F4F0DF;selection-background-color:#087F83;}}
 QComboBox:focus,QLineEdit:focus,QSpinBox:focus{{border:1px solid #35D5C1;}}
 QComboBox::drop-down{{border:0;width:28px;}}
