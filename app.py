@@ -23,10 +23,10 @@ from service import TrackerService
 ROOT = Path(__file__).resolve().parent
 DB_DEFAULT = ROOT / 'stats.db'
 C = {
-    # Saturated lapis, deep Nile teal, turquoise and sun-gold — no washed-out pastels.
-    'bg':'#061A2B', 'panel':'#0B2B40', 'panel2':'#0D3B53', 'panel3':'#10566A',
-    'teal':'#009FB2', 'aqua':'#20D9E8', 'gold':'#C99A32', 'gold2':'#F5C85B',
-    'text':'#F3FAF8', 'muted':'#8EBCC7', 'line':'#26718A', 'red':'#F0785D',
+    # Royal lapis, deep Nile blue, living turquoise and hammered electrum gold.
+    'bg':'#07142F', 'panel':'#10264B', 'panel2':'#173965', 'panel3':'#20517A',
+    'teal':'#087F83', 'aqua':'#35E0C1', 'gold':'#D6A33A', 'gold2':'#FFD36A',
+    'text':'#FFF1D0', 'muted':'#B6C7C4', 'line':'#42627A', 'red':'#E45B43',
 }
 RARITY = {
     'common':('ОБЫЧНОЕ','#B9C9D0'), 'uncommon':('НЕОБЫЧНОЕ','#38BFA8'),
@@ -335,34 +335,37 @@ def svg_pixmap(path,size):
     return pix
 
 STYLE=f"""
-QMainWindow{{background:{C['bg']};color:{C['text']};font-family:'Segoe UI';font-size:13px;}}\nQWidget{{background:transparent;color:{C['text']};font-family:'Segoe UI';font-size:13px;}}
-QFrame{{background:transparent;}}\n#appRoot{{background:{C['bg']};}}\nQLabel{{background:transparent;border:0;}}
-QDialog{{background:#0A2233;}}
-#sidebar{{background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #087B9C,stop:.48 #0A3B55,stop:1 #061A2B);border:1px solid #C99A32;border-radius:26px;}}
-#brandMark{{font-size:38px;color:#F5C85B;min-width:48px;}}
-#brand{{font-size:13px;font-weight:950;letter-spacing:1px;color:#FFE2A0;}}
-#brandSub{{font-size:7px;letter-spacing:.7px;color:#48E6E0;}}
-#eyebrow{{font-size:9px;font-weight:950;letter-spacing:1.7px;color:#42E8E8;}}
-#muted{{color:#9BB3BD;font-size:11px;}}
-#navButton{{text-align:left;padding:15px 16px;min-height:56px;border:1px solid #26718A;border-radius:15px;background:#0B2A3D;color:#D7F6F5;font-size:13px;font-weight:800;}}
-#navButton:hover{{background:#087D91;border-color:#39E5E3;color:#FFE2A0;}}
-#navButton:checked{{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #F5C85B,stop:1 #C99A32);border:2px solid #FFF0B8;color:#102B3C;font-weight:950;}}
-#profileBox{{background:#0D435B;border:1px solid #C99A32;border-radius:15px;}}
+QMainWindow{{background:{C['bg']};color:{C['text']};font-family:'Segoe UI';font-size:13px;}}
+QWidget{{background:transparent;color:{C['text']};font-family:'Segoe UI';font-size:13px;}}
+QFrame{{background:transparent;}}
+#appRoot{{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #07142F,stop:.48 #0A2042,stop:1 #06132B);}}
+QLabel{{background:transparent;border:0;}}
+QDialog{{background:#0A1B38;border:1px solid #D6A33A;}}
+#sidebar{{background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #123D68,stop:.22 #0D315B,stop:.62 #09234A,stop:1 #07162F);border:1px solid #D6A33A;border-radius:20px;}}
+#brandMark{{font-size:38px;color:#FFD36A;min-width:48px;}}
+#brand{{font-size:13px;font-weight:950;letter-spacing:1px;color:#FFE3A0;}}
+#brandSub{{font-size:7px;letter-spacing:.7px;color:#49E1C5;}}
+#eyebrow{{font-size:9px;font-weight:950;letter-spacing:1.7px;color:#55E3C8;}}
+#muted{{color:#B6C7C4;font-size:11px;}}
+#navButton{{text-align:left;padding:15px 16px;min-height:56px;border:1px solid #31577A;border-radius:10px;background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #10294D,stop:1 #0B2040);color:#E8E3D0;font-size:13px;font-weight:800;}}
+#navButton:hover{{background:#145477;border-color:#42D9C0;color:#FFF0C8;}}
+#navButton:checked{{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #E8B84D,stop:.5 #D49A2F,stop:1 #9B6824);border:1px solid #FFE5A1;color:#152344;font-weight:950;}}
+#profileBox{{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #16456A,stop:1 #0A2447);border:1px solid #B98731;border-radius:12px;}}
 #profileNick{{font-size:16px;font-weight:900;color:#FFE2A0;}}
-#pageTitle{{font-size:28px;font-weight:950;color:#F3FAF8;letter-spacing:-.5px;}}
-#statePill{{padding:9px 15px;border-radius:12px;background:#07546A;border:1px solid #10B8C2;color:#5AF2E6;font-size:10px;font-weight:950;}}
-#hero{{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #087FA0,stop:0.52 #009FB2,stop:1 #07506B);border:1px solid #C99A32;border-radius:23px;}}
-#heroTitle{{font-size:31px;font-weight:950;color:#FFE4AA;letter-spacing:-.5px;}}
-#hero #muted{{color:#C8F6F4;font-size:12px;font-weight:600;}}
-#heroStatus{{font-size:10px;font-weight:950;letter-spacing:1.2px;color:#F5C85B;}}
-#metricCard{{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #0D3A54,stop:1 #0A2B41);border:1px solid #31586A;border-radius:17px;}}
-#metricCard:hover{{background:#105B75;border-color:#25DCE2;}}
-#metricNumber{{font-size:34px;font-weight:950;color:#F5C85B;}}
-#sectionTitle{{font-size:18px;font-weight:900;color:#F3FAF8;}}
-#emptyState{{background:#0B2B40;border:1px solid #31586A;border-radius:17px;color:#91C5D0;font-size:13px;font-weight:800;letter-spacing:1px;padding:30px;}}
-#textButton{{border:0;background:transparent;color:#55DCC8;font-weight:850;}}
-#achievementCard,#settingsCard{{background:#0B2B40;border:1px solid #31586A;border-radius:17px;}}
-#achievementCard:hover{{background:#153B4F;border-color:#27DCE0;}}
+#pageTitle{{font-size:28px;font-weight:950;color:#FFF0CD;letter-spacing:-.5px;}}
+#statePill{{padding:9px 15px;border-radius:8px;background:#0B4C59;border:1px solid #36C9AE;color:#76F2D8;font-size:10px;font-weight:950;}}
+#hero{{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #164D78,stop:.38 #0D6B72,stop:.72 #0A4D65,stop:1 #10264B);border:1px solid #D6A33A;border-radius:16px;}}
+#heroTitle{{font-size:31px;font-weight:950;color:#FFE3A0;letter-spacing:-.5px;}}
+#hero #muted{{color:#D4E9D9;font-size:12px;font-weight:600;}}
+#heroStatus{{font-size:10px;font-weight:950;letter-spacing:1.2px;color:#FFD36A;}}
+#metricCard{{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #173B63,stop:.55 #102B52,stop:1 #0B2041);border:1px solid #49627A;border-top:2px solid #B98A35;border-radius:12px;}}
+#metricCard:hover{{background:#1B4D70;border-color:#49DCC2;}}
+#metricNumber{{font-size:34px;font-weight:950;color:#FFD36A;}}
+#sectionTitle{{font-size:18px;font-weight:900;color:#FFF0CD;}}
+#emptyState{{background:#10284A;border:1px solid #526B7D;border-radius:12px;color:#C4D8D1;font-size:13px;font-weight:800;letter-spacing:1px;padding:30px;}}
+#textButton{{border:0;background:transparent;color:#5DE4C7;font-weight:850;}}
+#achievementCard,#settingsCard{{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #142F56,stop:1 #0C2042);border:1px solid #3D5A78;border-radius:12px;}}
+#achievementCard:hover{{background:#1A4265;border-color:#42DCC1;}}
 #achievementCard[rarity="common"]{{border-left:3px solid #B9C9D0;}}
 #achievementCard[rarity="uncommon"]{{border-left:3px solid #38BFA8;}}
 #achievementCard[rarity="rare"]{{border-left:3px solid #28C7E8;}}
@@ -370,40 +373,40 @@ QDialog{{background:#0A2233;}}
 #achievementCard[rarity="legendary"]{{border-left:3px solid #F5C85B;}}
 #achievementCard[rarity="mythic"]{{border-left:3px solid #F08A38;}}
 #achievementCard[rarity="transcendent"]{{border-left:3px solid #F05A62;}}
-#achievementCard[unlocked="true"]{{background:#075365;border:1px solid #C99A32;}}
-#cardTitle{{font-size:14px;font-weight:900;color:#FFF1D0;}}
-#progressText{{font-size:10px;color:#F5C85B;font-weight:900;}}
-#statusTag{{font-size:8px;font-weight:950;letter-spacing:1px;color:#62DCC8;}}
-QProgressBar{{background:#164F68;border:1px solid #267D91;border-radius:7px;min-height:13px;}}
-QProgressBar::chunk{{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #00B9D2,stop:.55 #32E5E2,stop:1 #F5C85B);border:1px solid #F5C85B;border-radius:6px;}}
-#collectionProgress{{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #0A3F5C,stop:1 #075B70);border:1px solid #C99A32;border-radius:17px;}}
-#collectionProgressText{{font-size:11px;font-weight:950;color:#F5C85B;letter-spacing:.5px;}}
-#collectionProgressBar{{min-height:15px;border-radius:7px;background:#06263D;border:1px solid #39717A;}}
-#collectionProgressBar::chunk{{border-radius:6px;background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #00B9D2,stop:.55 #39E4E4,stop:1 #F5C85B);}}
-QComboBox,QLineEdit,QSpinBox{{background:#082B42;border:1px solid #26718A;border-radius:11px;padding:11px 13px;color:#F3FAF8;selection-background-color:#009FB2;}}
-QComboBox:focus,QLineEdit:focus,QSpinBox:focus{{border:1px solid #35E3E5;}}
+#achievementCard[unlocked="true"]{{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #164D61,stop:1 #102C4D);border:1px solid #D6A33A;}}
+#cardTitle{{font-size:14px;font-weight:900;color:#FFF0CD;}}
+#progressText{{font-size:10px;color:#FFD36A;font-weight:900;}}
+#statusTag{{font-size:8px;font-weight:950;letter-spacing:1px;color:#6DE6C9;}}
+QProgressBar{{background:#091A37;border:1px solid #52758A;border-radius:5px;min-height:13px;}}
+QProgressBar::chunk{{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #087F83,stop:.48 #35D9B6,stop:1 #E6B447);border:1px solid #F2CD75;border-radius:4px;}}
+#collectionProgress{{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #123E61,stop:.55 #0B5B66,stop:1 #17375A);border:1px solid #D6A33A;border-radius:12px;}}
+#collectionProgressText{{font-size:11px;font-weight:950;color:#FFD36A;letter-spacing:.5px;}}
+#collectionProgressBar{{min-height:15px;border-radius:5px;background:#081A37;border:1px solid #52758A;}}
+#collectionProgressBar::chunk{{border-radius:4px;background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #087F83,stop:.55 #35D9B6,stop:1 #E6B447);}}
+QComboBox,QLineEdit,QSpinBox{{background:#0B2345;border:1px solid #42627A;border-radius:8px;padding:11px 13px;color:#FFF0CD;selection-background-color:#087F83;}}
+QComboBox:focus,QLineEdit:focus,QSpinBox:focus{{border:1px solid #43DCC0;}}
 QComboBox::drop-down{{border:0;width:28px;}}
-QPushButton{{background:#10536D;border:1px solid #1695A8;border-radius:11px;padding:10px 15px;color:#E5FFFF;font-weight:850;}}
-QPushButton:hover{{background:#087C98;border-color:#36D5C0;color:#FFFFFF;}}
-QPushButton#primary{{background:#009FB2;border:1px solid #F5C85B;color:#FFF4D8;}}
-QPushButton#primary:hover{{background:#00AFC0;}}
-QPushButton#secondary{{background:#0B3A55;border:1px solid #C99A32;color:#F5C85B;}}
-QTableWidget{{background:#082C43;alternate-background-color:#0D3D58;border:1px solid #31586A;border-radius:15px;gridline-color:#1B5A70;}}
-QHeaderView::section{{background:#075D78;color:#FFE0A0;padding:12px;border:0;border-bottom:1px solid #C99A32;font-size:9px;font-weight:950;}}
-QTableWidget::item{{padding:9px;border-bottom:1px solid #1B5A70;color:#E5F8F7;}}
-QTableWidget::item:selected{{background:#087E98;color:#FFFFFF;}}
+QPushButton{{background:#123C5B;border:1px solid #287E83;border-radius:8px;padding:10px 15px;color:#E8F4E7;font-weight:850;}}
+QPushButton:hover{{background:#17627A;border-color:#53E0C2;color:#FFFFFF;}}
+QPushButton#primary{{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #0B938D,stop:1 #087F83);border:1px solid #E5B54D;color:#FFF3D1;}}
+QPushButton#primary:hover{{background:#0DA89A;}}
+QPushButton#secondary{{background:#102D50;border:1px solid #C99A3A;color:#FFD36A;}}
+QTableWidget{{background:#0B2345;alternate-background-color:#122F52;border:1px solid #48657B;border-radius:12px;gridline-color:#294D68;}}
+QHeaderView::section{{background:#174D69;color:#FFE2A0;padding:12px;border:0;border-bottom:2px solid #D6A33A;font-size:9px;font-weight:950;}}
+QTableWidget::item{{padding:9px;border-bottom:1px solid #294D68;color:#E8F0E2;}}
+QTableWidget::item:selected{{background:#126D79;color:#FFFFFF;}}
 QScrollArea{{border:0;background:transparent;}}
-QCheckBox{{spacing:9px;color:#E5F8F7;font-weight:650;}}
-QCheckBox::indicator{{width:19px;height:19px;border:1px solid #C99A32;border-radius:5px;background:#082B42;}}
-QCheckBox::indicator:checked{{background:#20D9E8;border:1px solid #20D9E8;}}
-#overlay{{background:#083B56;border:2px solid #C99A32;border-radius:19px;}}
+QCheckBox{{spacing:9px;color:#E8F0E2;font-weight:650;}}
+QCheckBox::indicator{{width:19px;height:19px;border:1px solid #D6A33A;border-radius:4px;background:#0B2345;}}
+QCheckBox::indicator:checked{{background:#35D9B6;border:1px solid #35D9B6;}}
+#overlay{{background:#0B2850;border:2px solid #D6A33A;border-radius:14px;}}
 #overlay QLabel{{background:transparent;}}
 #overlayTitle{{font-size:13px;font-weight:950;letter-spacing:1px;color:#FFE2A0;}}
-#overlayLive{{font-size:9px;font-weight:950;color:#65E7D1;}}
-#overlayNumber{{font-size:38px;font-weight:950;color:#F5C85B;}}
-#overlayItem{{font-size:12px;font-weight:800;color:#FFF8E6;}}
-#toast{{background:#123D4B;border:2px solid #F5C85B;border-radius:15px;padding:15px 20px;color:#FFE2A0;font-weight:950;}}
-QToolTip{{background:#083B56;color:#FFE2A0;border:1px solid #F5C85B;border-radius:8px;padding:6px;}}
+#overlayLive{{font-size:9px;font-weight:950;color:#6DE6C9;}}
+#overlayNumber{{font-size:38px;font-weight:950;color:#FFD36A;}}
+#overlayItem{{font-size:12px;font-weight:800;color:#FFF3D8;}}
+#toast{{background:#123D4B;border:2px solid #FFD36A;border-radius:10px;padding:15px 20px;color:#FFE2A0;font-weight:950;}}
+QToolTip{{background:#10284A;color:#FFE2A0;border:1px solid #D6A33A;border-radius:6px;padding:6px;}}
 """
 def main():
     parser=argparse.ArgumentParser(); parser.add_argument('--db',default=str(DB_DEFAULT)); parser.add_argument('--nick'); args=parser.parse_args()
