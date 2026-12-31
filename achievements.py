@@ -14,41 +14,41 @@ class A(NamedTuple):
     description: str
     version: int = 1
 
-C, R, E, L = "common", "rare", "epic", "legendary"
+C, U, R, E, L, M, X = "common", "uncommon", "rare", "epic", "legendary", "mythic", "transcendent"
 DEFS = [
     A("first","Первый контакт","kills",1,"total",C,"Первое убийство"),
     A("k100","Начало пути","kills",100,"total",C,"100 убийств"),
-    A("k1000","Ветеран","kills",1000,"total",E,"1000 убийств"),
+    A("k1000","Ветеран","kills",1000,"total",U,"1000 убийств"),
     A("k5000","Легенда","kills",5000,"total",L,"5000 убийств"),
     A("hs50","В яблочко","hs",50,"headshot",C,"50 хедшотов"),
-    A("hs100","Хладнокровный","hs",100,"headshot",R,"100 хедшотов"),
+    A("hs100","Хладнокровный","hs",100,"headshot",U,"100 хедшотов"),
     A("awp_hs","Снайперская точность","awp_hs",10,"headshot",R,"10 хедшотов из AWP"),
     A("deagle_hs","Без лишних слов","deagle_hs",5,"headshot",C,"5 хедшотов из Desert Eagle"),
-    A("ak","Калашников","ak47",100,"weapon",R,"100 убийств из AK-47"),
-    A("m4","Контроль отдачи","m4a1",100,"weapon",R,"100 убийств из M4A1"),
+    A("ak","Калашников","ak47",100,"weapon",U,"100 убийств из AK-47"),
+    A("m4","Контроль отдачи","m4a1",100,"weapon",U,"100 убийств из M4A1"),
     A("awp","Один выстрел","awp",50,"weapon",R,"50 убийств из AWP"),
-    A("deagle","Дигл решает","deagle",50,"weapon",R,"50 убийств из Desert Eagle"),
+    A("deagle","Дигл решает","deagle",50,"weapon",U,"50 убийств из Desert Eagle"),
     A("knife","Холодное оружие","knife",10,"weapon",R,"10 убийств ножом"),
     A("double","Двойной удар","w5s",2,"timed",C,"2 убийства за 5 секунд"),
-    A("triple","Тройное убийство","w10s",3,"timed",R,"3 убийства за 10 секунд"),
+    A("triple","Тройное убийство","w10s",3,"timed",U,"3 убийства за 10 секунд"),
     A("streak5","Неудержимый","streak",5,"streak",C,"5 убийств без смерти"),
     A("ultra","Ультракилл","w20s",5,"timed",E,"5 убийств за 20 секунд"),
     A("streak10","Машина","streak",10,"streak",R,"10 убийств без смерти"),
     A("regular","Постоянный игрок","sessions",50,"session",R,"50 игровых сессий"),
-    A("universal","Универсал","universal",5,"weapon",R,"По 10 убийств из 5 видов оружия"),
+    A("universal","Универсал","universal",5,"weapon",E,"По 10 убийств из 5 видов оружия"),
     A("pistols","Пистолетный король","pistols",100,"weapon",R,"100 убийств из пистолетов"),
     A("grenade","Пиротехник","grenade",25,"weapon",R,"25 убийств гранатами"),
     A("knife25","Последний аргумент","knife",25,"weapon",E,"25 убийств ножом"),
-    A("arsenal","Оружейный мастер","universal",10,"weapon",E,"По 10 убийств из 10 видов оружия"),
+    A("arsenal","Оружейный мастер","universal",10,"weapon",L,"По 10 убийств из 10 видов оружия"),
     A("streak25","Неубиваемый","streak",25,"streak",L,"25 убийств без смерти"),
     A("hs_row10","Контрольная точка","hs_row",10,"headshot",L,"10 убийств в голову подряд"),
     A("flash","Молниеносный","w5s",3,"timed",R,"3 убийства за 5 секунд"),
     A("harvest","Кровавая жатва","session_kills",50,"session",E,"50 убийств за сессию"),
-    A("phoenix","Феникс","phoenix",5,"streak",R,"5 убийств подряд после смерти"),
-    A("long_road","Долгая дорога","hours",100,"session",L,"100 часов в игре"),
+    A("phoenix","Феникс","phoenix",5,"streak",E,"5 убийств подряд после смерти"),
+    A("long_road","Долгая дорога","hours",100,"session",M,"100 часов в игре"),
     A("stubborn","Упрямый","stubborn",10,"session",E,"10 убийств после 10 смертей за сессию"),
     A("revenge","Реванш","revenge",10,"rivalry",R,"10 раз отомстить последнему убийце"),
-    A("comeback","Возвращение","comeback",1,"session",R,"Вернуться после 30 дней перерыва"),
+    A("comeback","Возвращение","comeback",1,"session",M,"Вернуться после 30 дней перерыва"),
 ]
 PISTOLS = ("glock18", "usp", "deagle", "p228", "fiveseven", "elite")
 
