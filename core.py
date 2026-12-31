@@ -161,6 +161,33 @@ class Tracker:
     def finished_sessions(self, limit=50) -> list[SessionSummary]:
         return self.sessions.finished(limit)
 
+    def clear_log(self, log_path) -> bool:
+        """Очистить закрытый qconsole.log после полного чтения и фиксации событий."""
+        reader = LogReader(log_path, self.encodings)
+        path = reader.path
+        if not os.path.basename(path).casefold().startswith("qconsole"):
+            return False
+        self._drain(path)
+        # Вызывается монитором только после завершения процесса CS.
+        try:
+            with open(path, "r+b") as f:
+                f.seek(0)
+                f.truncate()
+                f.flush()
+                os.fsync(f.fileno())
+                ino = os.fstat(f.fileno()).st_ino
+        except (FileNotFoundError, PermissionError, OSError):
+            self.log_status[path] = "cleanup_pending"
+            return False
+        with self.dbm.transaction():
+            old = self._load(path, str(log_path))
+            gen = (old[1] if old else 0) + 1
+            self._save(path, (0, gen, b"", ino, b""))
+        self.caught_up.add(path)
+        self.at_end[path] = True
+        self.log_status[path] = "ok"
+        return True
+
     def poll(self, log_path) -> Changes:
         reader = LogReader(log_path, self.encodings)
         path, events, unlocked, lines = reader.path, [], [], []
