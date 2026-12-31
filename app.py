@@ -38,8 +38,12 @@ RARITY_ORDER = {'common':0,'uncommon':1,'rare':2,'epic':3,'legendary':4,'mythic'
 
 def animate_in(widget, duration=230):
     """Subtle fade-in for newly displayed UI surfaces."""
-    effect=QGraphicsOpacityEffect(widget)
-    widget.setGraphicsEffect(effect)
+    previous=getattr(widget,'_entrance_animation',None)
+    if previous is not None:previous.stop()
+    effect=widget.graphicsEffect()
+    if not isinstance(effect,QGraphicsOpacityEffect):
+        effect=QGraphicsOpacityEffect(widget)
+        widget.setGraphicsEffect(effect)
     effect.setOpacity(0.0)
     animation=QPropertyAnimation(effect,b'opacity',widget)
     animation.setDuration(duration)
@@ -64,6 +68,9 @@ class SetupDialog(QDialog):
         form.addRow('Игровой ник',self.nick); form.addRow('Путь к логу',row); lay.addLayout(form)
         hint=QLabel('Если путь не указан, программа будет искать лог в папке CS 1.6.'); hint.setObjectName('muted'); hint.setWordWrap(True); lay.addWidget(hint)
         buttons=QHBoxLayout(); buttons.addStretch(); cancel=QPushButton('Отмена'); cancel.clicked.connect(self.reject); ok=QPushButton('Запустить'); ok.setObjectName('primary'); ok.clicked.connect(self.accept); buttons.addWidget(cancel); buttons.addWidget(ok); lay.addLayout(buttons)
+    def showEvent(self,event):
+        super().showEvent(event)
+        animate_in(self,190)
     def pick_log(self):
         p,_=QFileDialog.getOpenFileName(self,'Выбрать лог CS 1.6','','Log files (*.log);;All files (*)')
         if p:self.log.setText(p)
