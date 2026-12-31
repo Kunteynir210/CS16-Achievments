@@ -28,8 +28,8 @@ C = {
     'teal':'#087F83', 'aqua':'#26D6C1', 'gold':'#E9A72B', 'gold2':'#FFD166',
     'text':'#F4F0DF', 'muted':'#A6BAC0', 'line':'#315466', 'red':'#F0785D',
 }
-RARITY = {'common':('ОБЫЧНОЕ','#7D9B91'), 'rare':('РЕДКОЕ','#42C6B3'),
-          'epic':('ЭПИЧЕСКОЕ','#C5A04B'), 'legendary':('ЛЕГЕНДАРНОЕ','#E5C978')}
+RARITY = {'common':('ОБЫЧНОЕ','#9FB6C2'), 'rare':('РЕДКОЕ','#42DCC8'),
+          'epic':('ЭПИЧЕСКОЕ','#FFC857'), 'legendary':('ЛЕГЕНДАРНОЕ','#FF8F5C')}
 
 class SetupDialog(QDialog):
     def __init__(self, settings, parent=None):
@@ -55,13 +55,13 @@ class SetupDialog(QDialog):
 
 class AchievementCard(QFrame):
     def __init__(self, data):
-        super().__init__(); self.setObjectName('achievementCard'); self.setProperty('unlocked',data.get('unlocked',False))
-        lay=QHBoxLayout(self); lay.setContentsMargins(14,13,14,13); lay.setSpacing(13)
-        icon=QLabel(); icon.setFixedSize(72,72); icon.setPixmap(svg_pixmap(ROOT/'assets'/'achievements'/f"{data['code']}.svg",72)); lay.addWidget(icon)
+        super().__init__(); self.setObjectName('achievementCard'); self.setProperty('unlocked',data.get('unlocked',False)); self.setMinimumHeight(132)
+        lay=QHBoxLayout(self); lay.setContentsMargins(16,15,16,15); lay.setSpacing(15)
+        icon=QLabel(); icon.setFixedSize(82,82); icon.setPixmap(svg_pixmap(ROOT/'assets'/'achievements'/f"{data['code']}.svg",82)); lay.addWidget(icon)
         col=QVBoxLayout(); col.setSpacing(5)
         top=QHBoxLayout(); name=QLabel(data['name']); name.setObjectName('cardTitle'); top.addWidget(name); top.addStretch()
         rarity, color=RARITY.get(data.get('rarity','common'),RARITY['common'])
-        tag=QLabel(rarity); tag.setStyleSheet(f'color:{color};font-size:9px;font-weight:800;letter-spacing:1px;'); top.addWidget(tag); col.addLayout(top)
+        tag=QLabel(rarity); tag.setStyleSheet(f'color:{color};background:#0A2435;border:1px solid {color};border-radius:7px;padding:4px 7px;font-size:8px;font-weight:950;letter-spacing:1px;'); top.addWidget(tag); col.addLayout(top)
         desc=QLabel(data.get('description','')); desc.setObjectName('muted'); desc.setWordWrap(True); col.addWidget(desc)
         bottom=QHBoxLayout(); self.progress=QLabel(); self.progress.setObjectName('progressText'); bottom.addWidget(self.progress); bottom.addStretch()
         self.status=QLabel(); self.status.setObjectName('statusTag'); bottom.addWidget(self.status); col.addLayout(bottom)
@@ -106,7 +106,7 @@ class MainWindow(QMainWindow):
     def __init__(self, service, settings, nick):
         super().__init__(); self.service=service; self.settings=settings; self.nick=nick
         self.stats={}; self.achievements=[]; self.weapons={}; self.sessions=[]; self.pending={}; self.last_unlocked=set()
-        self.setWindowTitle('CS 1.6 Achievement Tracker — Aqua Dynasty'); self.setMinimumSize(1080,700); self.resize(1380,860)
+        self.setWindowTitle('CS 1.6 Achievement Tracker — Aqua Dynasty'); self.setMinimumSize(1080,700); self.resize(1440,900)
         self.setStyleSheet(STYLE); self.setWindowIcon(QIcon(str(ROOT/'assets'/'app.svg')))
         base=QWidget(); self.setCentralWidget(base); root=QHBoxLayout(base); root.setContentsMargins(0,0,0,0); root.setSpacing(0)
         side=QFrame(); side.setObjectName('sidebar'); side.setFixedWidth(226); sl=QVBoxLayout(side); sl.setContentsMargins(18,24,18,18); sl.setSpacing(8)
@@ -147,7 +147,7 @@ class MainWindow(QMainWindow):
         grid=QGridLayout(); grid.setSpacing(12); self.metricLabels={}
         for idx,(key,title,unit) in enumerate([('kills','Убийства','ВСЕГО'),('hs','Хедшоты','ТОЧНЫХ ПОПАДАНИЙ'),('deaths','Смерти','ЗА ВСЁ ВРЕМЯ'),('streak','Лучшая серия','БЕЗ СМЕРТИ')]):
             card=QFrame(); card.setObjectName('metricCard'); v=QVBoxLayout(card); v.setContentsMargins(17,15,17,15)
-            t=QLabel(title.upper()); t.setObjectName('eyebrow'); v.addWidget(t); num=QLabel('—'); num.setObjectName('metricNumber'); v.addWidget(num); u=QLabel(unit); u.setObjectName('muted'); v.addWidget(u); self.metricLabels[key]=num; grid.addWidget(card,idx//2,idx%2)
+            t=QLabel(title.upper()); t.setObjectName('eyebrow'); v.addWidget(t); num=QLabel('—'); num.setObjectName('metricNumber'); v.addWidget(num); u=QLabel(unit); u.setObjectName('muted'); v.addWidget(u); self.metricLabels[key]=num; grid.addWidget(card,0,idx)
         l.addLayout(grid)
         row=QHBoxLayout(); title=QLabel('Последние достижения'); title.setObjectName('sectionTitle'); row.addWidget(title); row.addStretch(); go=QPushButton('Вся коллекция  →'); go.setObjectName('textButton'); go.clicked.connect(lambda:self.navigate(1)); row.addWidget(go); l.addLayout(row)
         self.recentWrap=QGridLayout(); self.recentWrap.setSpacing(10); l.addLayout(self.recentWrap); l.addStretch(); return page
