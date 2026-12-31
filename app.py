@@ -108,7 +108,7 @@ class MainWindow(QMainWindow):
         self.stats={}; self.achievements=[]; self.weapons={}; self.sessions=[]; self.pending={}; self.last_unlocked=set()
         self.setWindowTitle('CS 1.6 Achievement Tracker — Aqua Dynasty'); self.setMinimumSize(1080,700); self.resize(1440,900)
         self.setStyleSheet(STYLE); self.setWindowIcon(QIcon(str(ROOT/'assets'/'app.svg')))
-        base=QWidget(); self.setCentralWidget(base); root=QHBoxLayout(base); root.setContentsMargins(12,12,12,12); root.setSpacing(14)
+        base=QWidget(); base.setObjectName('appRoot'); self.setCentralWidget(base); root=QHBoxLayout(base); root.setContentsMargins(12,12,12,12); root.setSpacing(14)
         side=QFrame(); side.setObjectName('sidebar'); side.setFixedWidth(214); sl=QVBoxLayout(side); sl.setContentsMargins(14,22,14,18); sl.setSpacing(10)
         brand=QHBoxLayout(); mark=QLabel(); mark.setObjectName('brandMark'); mark.setFixedSize(48,48); mark.setPixmap(svg_pixmap(ROOT/'assets'/'app.svg',46)); brand.addWidget(mark)
         names=QVBoxLayout(); nm=QLabel('AQUA DYNASTY'); nm.setObjectName('brand'); sub=QLabel('CS 1.6 ACHIEVEMENT TRACKER'); sub.setObjectName('brandSub'); names.addWidget(nm); names.addWidget(sub); brand.addLayout(names); sl.addLayout(brand)
@@ -297,7 +297,7 @@ def svg_pixmap(path,size):
     return pix
 
 STYLE=f"""
-QMainWindow,QWidget{{background:{C['bg']};color:{C['text']};font-family:'Segoe UI';font-size:13px;}}
+QMainWindow{{background:{C['bg']};color:{C['text']};font-family:'Segoe UI';font-size:13px;}}\nQWidget{{background:transparent;color:{C['text']};font-family:'Segoe UI';font-size:13px;}}\n#appRoot{{background:{C['bg']};}}\nQLabel{{background:transparent;border:0;}}
 QDialog{{background:#0A2233;}}
 #sidebar{{background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #087B9C,stop:.48 #0A3B55,stop:1 #061A2B);border:1px solid #C99A32;border-radius:26px;}}
 #brandMark{{font-size:38px;color:#F5C85B;min-width:48px;}}
