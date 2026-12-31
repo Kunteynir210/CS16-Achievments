@@ -32,6 +32,10 @@ class New(unittest.TestCase):
                               (start, end, source))
         self.t._unlock_now()
 
+    def test_seven_achievement_ranks(self):
+        ranks = {a["rarity"] for a in self.t.achievements()}
+        self.assertEqual(ranks, {"common", "uncommon", "rare", "epic", "legendary", "mythic", "transcendent"})
+
     def test_weapons(self):
         for code, w, n in (("pistols", "p228", 100), ("grenade", "grenade", 25), ("knife25", "knife", 25)):
             self.boundary(code, lambda: self.feed(n - 1, w), lambda: self.feed(1, w))
