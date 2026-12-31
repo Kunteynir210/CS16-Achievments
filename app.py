@@ -91,7 +91,8 @@ class Overlay(QWidget):
         self.section=QLabel('АКТИВНЫЕ ДОСТИЖЕНИЯ'); self.section.setObjectName('eyebrow'); self.root.addWidget(self.section)
         self.items=QVBoxLayout(); self.items.setSpacing(7); self.root.addLayout(self.items)
         foot=QLabel('F10  ·  ЗАКРЫТЬ'); foot.setObjectName('muted'); foot.setAlignment(Qt.AlignmentFlag.AlignRight); self.root.addWidget(foot)
-        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground,True)\n        self.setAttribute(Qt.WidgetAttribute.WA_NoSystemBackground,True)
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground,True)
+        self.setAttribute(Qt.WidgetAttribute.WA_NoSystemBackground,True)
     def update_data(self, stats, achievements, state):
         self.kills.setText(f"{stats.get('kills',0):,}"); self.sub.setText(f"УБИЙСТВ · {stats.get('hs',0)} ХЕДШОТОВ · СЕРИЯ {stats.get('current_streak',0)}")
         self.live.setText('В ИГРЕ' if state=='running' else 'ОЖИДАНИЕ')
