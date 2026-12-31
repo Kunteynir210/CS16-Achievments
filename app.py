@@ -171,11 +171,13 @@ class MainWindow(QMainWindow):
     def build_stats(self):
         page=QWidget(); l=QVBoxLayout(page); l.setContentsMargins(0,0,0,0); l.setSpacing(14)
         self.statsHeadline=QLabel('СТАТИСТИКА ИГРОКА'); self.statsHeadline.setObjectName('eyebrow'); l.addWidget(self.statsHeadline)
-        self.weaponTable=QTableWidget(0,4); self.weaponTable.setHorizontalHeaderLabels(['ОРУЖИЕ','УБИЙСТВА','ХЕДШОТЫ','СЕССИИ']); self.weaponTable.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch); self.weaponTable.verticalHeader().setVisible(False); self.weaponTable.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers); self.weaponTable.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows); l.addWidget(self.weaponTable,1); return page
+        self.weaponTable=QTableWidget(0,4); self.weaponTable.setHorizontalHeaderLabels(['ОРУЖИЕ','УБИЙСТВА','ХЕДШОТЫ','СЕССИИ']); self.weaponTable.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch); self.weaponTable.verticalHeader().setVisible(False); self.weaponTable.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers); self.weaponTable.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
+        self.weaponStack=QStackedWidget(); self.weaponEmpty=QLabel('ПОКА НЕТ СТАТИСТИКИ ПО ОРУЖИЮ\nЗапусти CS 1.6 — данные появятся после первых событий.'); self.weaponEmpty.setObjectName('emptyState'); self.weaponEmpty.setAlignment(Qt.AlignmentFlag.AlignCenter); self.weaponStack.addWidget(self.weaponEmpty); self.weaponStack.addWidget(self.weaponTable); l.addWidget(self.weaponStack,1); return page
     def build_sessions(self):
         page=QWidget(); l=QVBoxLayout(page); l.setContentsMargins(0,0,0,0); l.setSpacing(12)
         title=QLabel('ИСТОРИЯ ИГРОВЫХ СЕССИЙ'); title.setObjectName('eyebrow'); l.addWidget(title)
-        self.sessionTable=QTableWidget(0,6); self.sessionTable.setHorizontalHeaderLabels(['СЕССИЯ','ДАТА','ДЛИТЕЛЬНОСТЬ','УБИЙСТВА','СМЕРТИ','СТАТУС']); self.sessionTable.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch); self.sessionTable.verticalHeader().setVisible(False); self.sessionTable.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers); l.addWidget(self.sessionTable,1); return page
+        self.sessionTable=QTableWidget(0,6); self.sessionTable.setHorizontalHeaderLabels(['СЕССИЯ','ДАТА','ДЛИТЕЛЬНОСТЬ','УБИЙСТВА','СМЕРТИ','СТАТУС']); self.sessionTable.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch); self.sessionTable.verticalHeader().setVisible(False); self.sessionTable.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        self.sessionStack=QStackedWidget(); self.sessionEmpty=QLabel('ИСТОРИЯ ПОКА ПУСТА\nЗавершённые игровые сессии будут отображаться здесь.'); self.sessionEmpty.setObjectName('emptyState'); self.sessionEmpty.setAlignment(Qt.AlignmentFlag.AlignCenter); self.sessionStack.addWidget(self.sessionEmpty); self.sessionStack.addWidget(self.sessionTable); l.addWidget(self.sessionStack,1); return page
     def build_settings(self):
         page=QWidget(); l=QVBoxLayout(page); l.setContentsMargins(0,0,0,0); l.setSpacing(14)
         card=QFrame(); card.setObjectName('settingsCard'); form=QFormLayout(card); form.setContentsMargins(20,20,20,20); form.setSpacing(14)
@@ -254,12 +256,12 @@ class MainWindow(QMainWindow):
         if hasattr(self,'collectionProgress'):
             self.collectionProgress.setValue(pct); self.collectionProgressText.setText(f'{pct}%  ·  {got} ИЗ {total}')
     def render_weapons(self):
-        rows=sorted(self.weapons.items(),key=lambda x:x[1].get('kills',0),reverse=True); self.weaponTable.setRowCount(len(rows))
+        rows=sorted(self.weapons.items(),key=lambda x:x[1].get('kills',0),reverse=True); self.weaponStack.setCurrentIndex(1 if rows else 0); self.weaponTable.setRowCount(len(rows))
         for r,(name,d) in enumerate(rows):
             vals=[name.upper(),d.get('kills',0),d.get('headshots',0),d.get('sessions',0)]
             for c,v in enumerate(vals):self.weaponTable.setItem(r,c,QTableWidgetItem(str(v)))
     def render_sessions(self):
-        self.sessionTable.setRowCount(len(self.sessions))
+        self.sessionStack.setCurrentIndex(1 if self.sessions else 0); self.sessionTable.setRowCount(len(self.sessions))
         for r,s in enumerate(self.sessions):
             start=datetime.fromtimestamp(s['started']).strftime('%d.%m.%Y %H:%M') if s.get('started') else '—'
             dur='—' if not s.get('ended') else f"{max(0,int(s['ended']-s['started']))//60} мин"
@@ -328,6 +330,7 @@ QDialog{{background:#0A2233;}}
 #metricCard:hover{{background:#105B75;border-color:#25DCE2;}}
 #metricNumber{{font-size:34px;font-weight:950;color:#F5C85B;}}
 #sectionTitle{{font-size:18px;font-weight:900;color:#F3FAF8;}}
+#emptyState{{background:#0B2B40;border:1px solid #31586A;border-radius:17px;color:#91C5D0;font-size:13px;font-weight:800;letter-spacing:1px;padding:30px;}}
 #textButton{{border:0;background:transparent;color:#55DCC8;font-weight:850;}}
 #achievementCard,#settingsCard{{background:#0B2B40;border:1px solid #31586A;border-radius:17px;}}
 #achievementCard:hover{{background:#153B4F;border-color:#27DCE0;}}
